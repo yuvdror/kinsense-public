@@ -24,15 +24,25 @@
 
   <!--
     Anyone who already has the app never sees this page: iOS matches the URL against
-    /.well-known/apple-app-site-association and opens the app instead. So this is
-    written for the person who doesn't have it yet — say what the app is, and give
-    them the code so the invite survives even if they install it later by hand.
+    /.well-known/apple-app-site-association, Android against /.well-known/assetlinks.json,
+    and both open the app instead. So this is written for the person who doesn't have it
+    yet — say what the app is, and give them the code so the invite survives even if they
+    install it later by hand.
+
+    Both stores are always shown. An invite gets forwarded, and hiding the other
+    platform strands whoever it was forwarded to; the script only decides which button
+    comes first and which one looks primary.
   -->
   <p class="lede-sm">TribeSentry puts everyone in your tribe on one live map, with SOS and automatic crash alerts. Install the app, create an account, and this invite takes you straight in.</p>
 
   <p>Your invite code is <strong id="code">—</strong>. Keep it: if the link stops working, you can enter this code in the app under <em>Join tribe</em>.</p>
 
-  <p><a class="btn" id="store" href="https://apps.apple.com/app/id6798410492">Get TribeSentry for iPhone</a></p>
+  <div class="store-links">
+    <a class="btn btn-primary" id="store-ios" href="https://apps.apple.com/app/id6798410492">Download for iPhone</a>
+    <a class="btn btn-secondary" id="store-android" href="https://play.google.com/store/apps/details?id=cloud.tribesentry.app">Download for Android</a>
+  </div>
+
+  <p class="lede-sm">TribeSentry runs on both iPhone and Android, and the invite works on either. On a computer? Both buttons work — keep the code above in case you install on a different device.</p>
 
   <p class="lede-sm">Joining is a request, not a key. The head of the tribe approves you before you can see the map, the member list or anybody's location — and nobody sees your location until you choose to share it.</p>
 
@@ -48,6 +58,30 @@
   } else {
     document.getElementById('code').textContent = 'in your invite message';
   }
+
+  // Put the store for this device first. Both stay on the page, because an invite is
+  // usually forwarded and the recipient may be on the other platform.
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = document.getElementById('store-ios');
+    var android = document.getElementById('store-android');
+    if (!ios || !android) return;
+
+    var onAndroid = /Android/i.test(ua);
+    // iPadOS 13+ reports a desktop Mac user agent; the touch points give it away.
+    var onIOS = /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (onAndroid) {
+      android.className = 'btn btn-primary';
+      ios.className = 'btn btn-secondary';
+      android.parentNode.insertBefore(android, ios);
+    } else if (!onIOS) {
+      // Desktop or unknown: neither platform is "the" platform, so neither leads.
+      ios.className = 'btn btn-secondary';
+      android.className = 'btn btn-secondary';
+    }
+  })();
 </script>
 
 </body>

@@ -218,6 +218,8 @@ header.site {
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px var(--glow); }
 .btn-secondary:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--brand-2); }
 .btn:active { transform: translateY(0); }
+/* Both stores on the invite page, in whichever order the device prefers. */
+.store-links { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
 
 /* Device showcase ---------------------------------------------------------
    Three CSS-drawn phones. The flanking two are pushed back and down so the lead

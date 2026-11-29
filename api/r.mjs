@@ -11,20 +11,23 @@
 // else.
 //
 // So all this does is: check the code names a real, approved affiliate, remember it in a
-// cookie, and send the visitor to the App Store. The member's reward — 30 free days on
-// the paid tier — is granted by POST /api/referral once an account exists to grant it to,
-// which is why this page promises it but does not issue it.
+// cookie, and send the visitor to the store for their phone. The member's reward — 30
+// free days on the paid tier — is granted by POST /api/referral once an account exists to
+// grant it to, which is why this page promises it but does not issue it.
 //
 // Env (set in the Vercel project, not here):
 //   SUPABASE_URL                 https://yindkqtxilizeqjfuclg.supabase.co
 //   SUPABASE_SERVICE_ROLE_KEY    server-side only; `affiliates` has no anon read policy
 //   APP_STORE_URL                where to send someone without the app
+//   PLAY_STORE_URL               the Android twin; has a working default
 
 const COOKIE_DAYS = 30;
 
 export default async function handler(req, res) {
   const code = String(req.query.code ?? "").trim().toLowerCase();
   const appStore = process.env.APP_STORE_URL ?? "https://apps.apple.com/app/id6798410492";
+  const playStore = process.env.PLAY_STORE_URL
+    ?? "https://play.google.com/store/apps/details?id=cloud.tribesentry.app";
 
   // A malformed code is not worth a round trip. Slugs are what we generate: lowercase,
   // alphanumeric, hyphens.
@@ -55,7 +58,7 @@ export default async function handler(req, res) {
   // No-store: the response embeds one specific affiliate and sets their cookie, so a
   // shared cache serving it to the next visitor would misattribute them.
   res.setHeader("Cache-Control", "no-store");
-  return res.status(200).send(page(affiliate.name ?? code, appStore));
+  return res.status(200).send(page(affiliate.name ?? code, appStore, playStore, platformOf(req)));
 }
 
 /** The `affiliates` table has no anon read policy on purpose, so this reads with the
@@ -83,9 +86,22 @@ async function lookupAffiliate(code) {
   }
 }
 
-function page(who, appStore) {
+/** Which store to lead with. Both apps have verified app links, so anyone who reaches
+ *  this page does not have the app installed; the user agent is all there is to go on,
+ *  and a wrong guess costs one extra tap rather than the install. */
+function platformOf(req) {
+  const ua = String(req.headers["user-agent"] ?? "");
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+  return "other";
+}
+
+function page(who, appStore, playStore, platform) {
   const safe = String(who).replace(/[<>&"]/g, (c) =>
     ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const android = platform === "android";
+  const primary = android ? playStore : appStore;
+  const secondary = android ? appStore : playStore;
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -99,9 +115,13 @@ function page(who, appStore) {
   <p>Install TribeSentry and your first <strong>30 days of Plus</strong> are on us —
      the full location history and unlimited places included. Nothing to enter and no card
      needed. Live location, SOS and crash detection are free either way.</p>
-  <p><a class="cta" href="${appStore}">Get TribeSentry on the App Store</a></p>
-  <p style="font-size:.85rem;opacity:.7">Open this link on the iPhone you'll use the app
-     on — the invite is remembered in this browser.</p>
+  <div class="store-links">
+    <a class="btn btn-primary" href="${primary}">Download for ${android ? "Android" : "iPhone"}</a>
+    <a class="btn btn-secondary" href="${secondary}">Download for ${android ? "iPhone" : "Android"}</a>
+  </div>
+  <p style="font-size:.85rem;opacity:.7">TribeSentry runs on iPhone and Android, and the
+     invite works on either. It is remembered in this browser — install on the phone
+     you'll use the app on.</p>
 </main>
 </body></html>`;
 }
