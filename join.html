@@ -49,7 +49,7 @@
     <a id="open-app" href="#">Open the invite in the app</a>.
   </p>
 
-  <p class="lede-sm">Tapping a store button installs the app; it does not carry this invite across by itself. After you sign in, enter the code above under <em>Join Tribe</em> — or open this page on the phone where you installed the app and use <em>Open the invite in the app</em>.</p>
+  <p class="lede-sm">Tapping a store button copies your invite link first. After you install and sign in, tap <em>Join Tribe</em> — the app offers the copied invite back to you. You can also open this page on the phone where you installed the app and use <em>Open the invite in the app</em>.</p>
 
   <div class="store-links">
     <a class="btn btn-primary" id="store-ios" href="https://apps.apple.com/app/id6798410492">Download for iPhone</a>
@@ -122,6 +122,34 @@
   copyLink.addEventListener('click', function () {
     copyText(window.location.href, copyLink, 'Link copied');
   });
+
+  // The install is where the invite used to be lost. A universal link opens the app
+  // when it is already installed; when it isn't, the store page cannot carry an
+  // arbitrary invite code. Put the full link on the clipboard before the handoff,
+  // while a user gesture still allows it, so the app can detect it without reading
+  // the clipboard and offer it back after install.
+  //
+  // Synchronous first: tapping a store link navigates away, and a pending clipboard
+  // promise can be cancelled by that navigation. Recovery is best-effort — the code
+  // stays visible above if the browser refuses.
+  function copyCodeForInstall() {
+    if (!code) return;
+    var link = window.location.href;
+    var field = document.createElement('textarea');
+    field.value = link;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(field);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).catch(function () {});
+    }
+  }
+  document.getElementById('store-ios').addEventListener('click', copyCodeForInstall);
+  document.getElementById('store-android').addEventListener('click', copyCodeForInstall);
 
   // Put the store for this device first. Both stay on the page, because an invite is
   // usually forwarded and the recipient may be on the other platform.
