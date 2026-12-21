@@ -11,9 +11,9 @@
 // else.
 //
 // So all this does is: check the code names a real, approved affiliate, remember it in a
-// cookie, and send the visitor to the store for their phone. The member's reward — 30
-// free days on the paid tier — is granted by POST /api/referral once an account exists to
-// grant it to, which is why this page promises it but does not issue it.
+// cookie, and send the visitor to the store for their phone. Any reward attached to the
+// code is granted later by POST /api/referral once an account exists to grant it to,
+// which is why this page only sends the visitor to the store.
 //
 // Env (set in the Vercel project, not here):
 //   SUPABASE_URL                 https://yindkqtxilizeqjfuclg.supabase.co
@@ -109,12 +109,13 @@ function page(who, appStore, playStore, platform) {
 <title>TribeSentry — invited by ${safe}</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/style.css">
+<script defer src="/analytics.js"></script>
 </head><body>
 <main class="wrap" style="max-width:38rem;padding:4rem 1.25rem">
   <h1>You were invited by ${safe}</h1>
-  <p>Install TribeSentry and your first <strong>30 days of Plus</strong> are on us —
-     the full location history and unlimited places included. Nothing to enter and no card
-     needed. Live location, SOS and crash detection are free either way.</p>
+  <p>Install TribeSentry and join your tribe. Everything is free by default: 5 places
+     per group and 1 day of location history, with live location, SOS, crash detection
+     and offline maps included. Nothing to enter and no card needed.</p>
   <div class="store-links">
     <a class="btn btn-primary" href="${primary}">Download for ${android ? "Android" : "iPhone"}</a>
     <a class="btn btn-secondary" href="${secondary}">Download for ${android ? "iPhone" : "Android"}</a>

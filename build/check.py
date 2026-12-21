@@ -40,6 +40,8 @@ class Doc(HTMLParser):
             self.robots = a.get("content", "")
         if tag == "a" and "href" in a:
             self.links.append(a["href"])
+        if tag == "script" and "src" in a:
+            self.links.append(a["src"])
         if tag == "link":
             if a.get("rel") == "alternate" and "hreflang" in a:
                 self.hreflangs.append((a["hreflang"], a.get("href", "")))

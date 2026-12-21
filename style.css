@@ -117,7 +117,7 @@ section > .wrap > p.sub { color: var(--muted); margin: 0 0 1.75rem; max-width: 5
 .feature p { margin: 0; color: var(--muted); font-size: .95rem; }
 
 /* Pricing ----------------------------------------------------------------- */
-.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.plans { display: grid; grid-template-columns: minmax(0, 34rem); gap: 1rem; }
 .plan { border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; background: var(--card); }
 .plan.featured { border-color: var(--accent); }
 .plan h3 { margin: 0 0 .2rem; font-size: 1.1rem; }
@@ -139,6 +139,9 @@ section > .wrap > p.sub { color: var(--muted); margin: 0 0 1.75rem; max-width: 5
 /* Footer ------------------------------------------------------------------ */
 footer.site { border-top: 1px solid var(--border); padding: 2.25rem 0 3rem; color: var(--muted); font-size: .9rem; }
 footer.site .links { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: .9rem; }
+footer.site .social-links { display: flex; gap: .75rem 1.25rem; flex-wrap: wrap; margin-bottom: .9rem; }
+footer.site .social-links a { color: var(--muted); text-decoration: none; }
+footer.site .social-links a:hover { color: var(--fg); }
 .disclaimer { font-size: .85rem; color: var(--muted); margin-top: 1.25rem; }
 
 /* Document pages (account deletion) ---------------------------------------

@@ -98,6 +98,21 @@ PILLAR_ICONS = [
 APP_STORE_URL = "https://apps.apple.com/app/id6798410492"
 PLAY_URL = "https://play.google.com/store/apps/details?id=cloud.tribesentry.app"
 
+# Social profiles shown in the marketing footer. Leave a URL as "" to hide that
+# link; filling it in and re-running the generator is the only activation step
+# once the accounts exist. Profile bios should point back at the site with UTM
+# parameters (see GTM.md), e.g. ?utm_source=instagram&utm_medium=social&
+# utm_campaign=launch&utm_content=bio, so /analytics.js can attribute visits.
+SOCIAL_LINKS = [
+    ("Instagram", ""),
+    ("Facebook", ""),
+    ("TikTok", ""),
+    ("YouTube", ""),
+    ("LinkedIn", ""),
+]
+# Empty URLs are skipped, so the footer stays clean until an account exists.
+# Every other value is expected to be an https:// profile URL.
+
 # Search-intent landing pages. Hand-written English HTML at the repo root, because
 # they have nothing to keep in step across locales — the reason the rest of this file
 # exists. Named here so the sitemap and the in-page links share one spelling.
@@ -134,6 +149,21 @@ def rel(target: str) -> str:
 def asset(name: str) -> str:
     """Root-relative asset paths: the localised pages live one level down."""
     return f"/{name}"
+
+
+def social_links() -> str:
+    """Footer links for the profiles that have been configured, or an empty
+    string while none have. The `<div>` only ships once there is a real account,
+    so the footer never advertises a placeholder."""
+    links = [
+        f'      <a href="{html.escape(url, quote=True)}" rel="me noopener"'
+        f' target="_blank">{e(label)}</a>'
+        for label, url in SOCIAL_LINKS
+        if url.startswith("https://")
+    ]
+    if not links:
+        return ""
+    return '    <div class="social-links">\n' + "\n".join(links) + "\n    </div>\n"
 
 
 # og:locale wants language_TERRITORY; a bare "en" is not a valid value. Only the
@@ -246,12 +276,8 @@ def render(loc: dict) -> str:
         "{link}", f'<a href="{privacy_href}">{e(loc["privacy_link"])}</a>'
     )
 
-    # Only English links out of the pricing note, for the same reason as compare_more.
-    plus_note = (linked(loc["plus_note"], f"/{LANDING_FREE}", loc["plus_note_link"])
-                 if loc.get("plus_note_link") else e(loc["plus_note"]))
-
     free_items = "\n".join(f"          <li>{e(i)}</li>" for i in loc["free_items"])
-    plus_items = "\n".join(f"          <li>{e(i)}</li>" for i in loc["plus_items"])
+    footer_social = social_links()
 
     return f'''<!doctype html>
 <html lang="{loc["lang"]}" dir="{loc["dir"]}">
@@ -270,6 +296,7 @@ def render(loc: dict) -> str:
 {hreflangs(code)}
 {FAVICONS}
 <link rel="stylesheet" href="{asset("style.css")}">
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 
@@ -349,20 +376,12 @@ def render(loc: dict) -> str:
     <h2>{e(loc["pricing_h2"])}</h2>
     <p class="sub">{e(loc["pricing_sub"])}</p>
     <div class="plans">
-      <div class="plan">
+      <div class="plan featured">
         <h3>{e(loc["free_name"])}</h3>
         <div class="price">{e(loc["free_price"])}</div>
         <ul>
 {free_items}
         </ul>
-      </div>
-      <div class="plan featured">
-        <h3>{e(loc["plus_name"])}</h3>
-        <div class="price">{e(loc["plus_price"])}</div>
-        <ul>
-{plus_items}
-        </ul>
-        <p class="plan-note">{plus_note}</p>
       </div>
     </div>
   </div>
@@ -375,7 +394,7 @@ def render(loc: dict) -> str:
       <a href="{deletion_path(code)}">{e(DELETION[code]["h1"])}</a>
       <a href="mailto:{CONTACT}">{e(loc["footer_contact"])}</a>
     </div>
-    <div>&copy; TribeSentry — smart-apps</div>
+{footer_social}    <div>&copy; TribeSentry — smart-apps</div>
     <p class="disclaimer">{e(loc["disclaimer"])}</p>
   </div>
 </footer>
@@ -459,6 +478,7 @@ def render_deletion(loc: dict) -> str:
 {OG_IMAGE}
 {FAVICONS}
 <link rel="stylesheet" href="{asset("style.css")}">
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 
@@ -516,6 +536,7 @@ def sitemap() -> str:
   </url>'''
         )
     entries.append(f'  <url>\n    <loc>{SITE}/privacy</loc>\n  </url>')
+    entries.append(f'  <url>\n    <loc>{SITE}/terms</loc>\n  </url>')
     # English only, like /privacy: Apple and Play each want one reachable support
     # URL, and support copy nobody has reviewed in ten languages would be worse than
     # none at all. Add locales here if that ever changes.

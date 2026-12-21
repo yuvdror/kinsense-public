@@ -8,6 +8,9 @@ GitHub Pages).
 | `index.html` | Marketing landing page, English — **generated** |
 | `de/`, `es/`, `fr/`, `pt/`, `ru/`, `hi/`, `ar/`, `he/`, `ja/`, `zh/` | The same page in 10 more languages — **generated** |
 | [`style.css`](style.css) | Shared stylesheet for the marketing pages |
+| [`analytics.js`](analytics.js) | First-party, cookieless pageview and store-click tracker |
+| [`api/track.mjs`](api/track.mjs) | Serverless collector that writes `web_events` to Supabase |
+| [`api/r.mjs`](api/r.mjs) | Serverless affiliate landing redirector |
 | [`privacy.html`](privacy.html) | Privacy policy — also served at `/privacy` |
 | [`auth-callback.html`](auth-callback.html) | Password-recovery / email-confirmation landing page |
 | `sitemap.xml`, `robots.txt` | **Generated** |
@@ -72,6 +75,48 @@ here too — miss it and recovery fails silently.
 
 **`style.css` gets a one-hour cache**, not a long one: the filename carries no content
 hash, so a long `max-age` would strand visitors on an old stylesheet after a deploy.
+`analytics.js` gets the same one-hour cache for the same reason.
+
+## Website analytics and social links
+
+`analytics.js` is a first-party, cookieless tracker. It sends `pageview` on load and
+`outbound_store_click` (with `platform` `ios` or `android`) when someone taps a store
+link. There are no cookies, no local/session storage, no session IDs and no IP addresses
+stored; `Do Not Track` and `Global Privacy Control` opt-outs are respected. Query strings
+are never sent wholesale: only `utm_source`, `utm_medium`, `utm_campaign` and
+`utm_content` are kept. `/join/<code>` is collapsed to `/join` and `/r/<code>` to `/r`
+in both the browser script and `api/track.mjs`, so invite and affiliate codes never
+reach the table.
+
+`api/track.mjs` writes rows to `public.web_events` (migration
+`20261216000001_web_events.sql` in the app monorepo). It needs `SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY` in the Vercel project — the same pair `api/r.mjs` already
+uses. Without them the endpoint returns 503 and logs a config error rather than
+affecting a page.
+
+Anyone with service-role access can read the aggregates:
+
+```sql
+select date_trunc('day', created_at) as day,
+       coalesce(utm_source, '(direct)') as source,
+       coalesce(utm_campaign, '(none)') as campaign,
+       count(*) filter (where event = 'pageview') as pageviews,
+       count(*) filter (where event = 'outbound_store_click' and platform = 'ios') as ios_clicks,
+       count(*) filter (where event = 'outbound_store_click' and platform = 'android') as android_clicks
+  from public.web_events
+ group by 1, 2, 3
+ order by 1 desc, 4 desc;
+```
+
+The site's `privacy.html` currently describes the app's data practices (from
+`PRIVACY.md` in the app monorepo) and does not yet mention this cookieless website
+analytics; update both together if that needs to be spelled out in the policy.
+
+**Social links** live in `SOCIAL_LINKS` in `build/generate.py`. Entries with an empty
+URL are omitted from the generated footer, so filling in the handles once the accounts
+exist and re-running `python3 build/generate.py` is the whole activation step. Profile
+bios should use UTM links from `GTM.md`, for example
+`https://tribesentry.cloud/?utm_source=instagram&utm_medium=social&utm_campaign=launch&utm_content=bio`.
 
 ## Deploying
 
