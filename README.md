@@ -7,6 +7,14 @@ GitHub Pages).
 |---|---|
 | `index.html` | Marketing landing page, English — **generated** |
 | `de/`, `es/`, `fr/`, `pt/`, `ru/`, `hi/`, `ar/`, `he/`, `ja/`, `zh/` | The same page in 10 more languages — **generated** |
+| [`offline-family-locator.html`](offline-family-locator.html) | Search-intent guide: offline maps, SOS without data, limits — `/offline-family-locator` |
+| [`private-family-locator.html`](private-family-locator.html) | Search-intent guide: privacy and consent — `/private-family-locator` |
+| [`life360-alternative.html`](life360-alternative.html) | Search-intent comparison — `/life360-alternative` |
+| [`free-family-location-sharing.html`](free-family-location-sharing.html) | Search-intent guide: what free means — `/free-family-location-sharing` |
+| [`partners.html`](partners.html) | Outreach page for potential partners — `/partners` |
+| [`press.html`](press.html) | Press kit and media contact — `/press` |
+| [`press-kit/`](press-kit) | Plain-text fact sheet and zip of brand assets/screenshots/clips |
+| [`llms.txt`](llms.txt) | Concise product summary and key links for AI crawlers |
 | [`style.css`](style.css) | Shared stylesheet for the marketing pages |
 | [`videos/`](videos) | Silent demo clips and WebP posters for the `#demo` section |
 | [`analytics.js`](analytics.js) | First-party, cookieless pageview and store-click tracker |
@@ -36,7 +44,25 @@ python3 build/check.py      # markup, links, hreflang reciprocity, sitemap
 "do not edit" banner and is overwritten on the next run.
 
 `check.py` reads the rewrites out of `vercel.json` when it resolves links, so it fails if
-the routing config and the pages ever disagree. Run it before pushing.
+the routing config and the pages ever disagree. It also parses every JSON-LD block, so a
+broken structured-data snippet fails the check instead of silently disappearing. Run it
+before pushing.
+
+The hand-written English pages at the root are the five search-intent guides listed in
+the table above (`life360-alternative`, `free-family-location-sharing`,
+`offline-family-locator`, `private-family-locator`) plus `partners` and `press`. They
+cross-link to each other and to the press kit, and each carries `Article`/`FAQPage` or
+`WebPage` JSON-LD that mirrors the visible copy. Every generated locale page carries
+`Organization`, `WebSite` and `MobileApplication` JSON-LD, plus `twitter:title`,
+`twitter:description` and `theme-color`. The English home page footer gets a second row
+of links to the guides, press kit and partner page; other locales do not, since those
+pages are English-only.
+
+`partners.html` is the landing page for partner outreach; `press.html` is the media kit
+and links the zip in `press-kit/`. Regenerate `press-kit/tribesentry-press-kit.zip` from
+the site assets if screenshots, clips or the fact sheet change — it is committed static
+content, not built by the generator. `llms.txt` is a plain-text product summary and link
+index at `/llms.txt` for AI crawlers; keep its facts in step with the pages.
 
 The copy is derived from the Play Store listings in the app monorepo
 (`store/listings/`), adapted for the web. If you change the pitch, change it in both —
@@ -192,6 +218,12 @@ URL are omitted from the generated footer, so filling in the handles once the ac
 exist and re-running `python3 build/generate.py` is the whole activation step. Profile
 bios should use UTM links from `GTM.md`, for example
 `https://tribesentry.cloud/?utm_source=instagram&utm_medium=social&utm_campaign=launch&utm_content=bio`.
+
+**Partner and press links** should carry UTMs too so partner-driven visits show up in
+`web_events`: for example
+`https://tribesentry.cloud/?utm_source=<partner-slug>&utm_medium=partner&utm_campaign=<campaign>`.
+`analytics.js` keeps only `utm_source`, `utm_medium`, `utm_campaign` and `utm_content`,
+and records `outbound_store_click` with the referring page path.
 
 ## Deploying
 

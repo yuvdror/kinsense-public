@@ -28,11 +28,17 @@ class Doc(HTMLParser):
         self.stack, self.unbalanced = [], []
         self.ids, self.links, self.hreflangs = set(), [], []
         self.assets = []
+        self.jsonld = []
+        self._in_jsonld = False
+        self._jsonld_buf = []
         self.lang = self.dir = None
         self.robots = ""
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self._in_jsonld = True
+            self._jsonld_buf = []
         if "id" in a:
             self.ids.add(a["id"])
         if tag == "html":
@@ -57,7 +63,14 @@ class Doc(HTMLParser):
         if tag not in VOID:
             self.stack.append(tag)
 
+    def handle_data(self, data):
+        if self._in_jsonld:
+            self._jsonld_buf.append(data)
+
     def handle_endtag(self, tag):
+        if tag == "script" and self._in_jsonld:
+            self.jsonld.append("".join(self._jsonld_buf))
+            self._in_jsonld = False
         if self.stack and self.stack[-1] == tag:
             self.stack.pop()
         else:
@@ -153,6 +166,15 @@ def main() -> int:
             target = resolve(src, rw)
             if target is not None and not target.exists():
                 errors.append(f"{rp}: missing media {src} -> {target.relative_to(ROOT)}")
+
+        # Structured data is invisible until a crawler or a rich-result validator
+        # chokes on it. Leaving a stray comment or template placeholder inside a
+        # JSON-LD block turns the whole block into nothing, silently.
+        for raw in d.jsonld:
+            try:
+                json.loads(raw)
+            except ValueError as exc:
+                errors.append(f"{rp}: invalid JSON-LD: {exc}")
 
     # hreflang must be reciprocal across the generated locale pages, and every
     # alternate must point at a page that exists.

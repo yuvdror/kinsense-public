@@ -1,0 +1,50 @@
+TribeSentry — press fact sheet
+Updated 27 December 2026
+
+ABOUT TRIBESENTRY
+TribeSentry is a family locator for iPhone and Android that works offline and puts
+privacy first. It offers live location, offline maps, SOS with a text-message fallback
+when there is no data, crash detection, and arrival, battery and speed alerts. It is
+free by default — 5 places per group and 1 day of location history — and never sells
+location data.
+
+LONGER DESCRIPTION
+TribeSentry is built for parents of school-age children, privacy-conscious families
+and small closed groups such as hikers or road-tripping friends. The whole family
+appears on one live map. When the signal drops, downloaded offline maps keep working
+and SOS falls back to a text message carrying the sender's coordinates. Members can
+see who checked on their location, pause sharing at any time, and delete their account
+from inside the app. Location history is deleted automatically after seven days.
+TribeSentry is available on the App Store and Google Play in 11 languages, including
+right-to-left.
+
+FACTS AT A GLANCE
+- Product: TribeSentry — private family locator
+- Platforms: iPhone (iOS) and Android
+- Price: Free by default — 5 places per group and 1 day of location history
+- Languages: 11 — English, German, Spanish, French, Portuguese, Russian, Hindi,
+  Arabic, Hebrew, Japanese, Simplified Chinese
+- Features: live location, offline maps, SOS with a text-message fallback, crash
+  detection, arrival and late alerts, battery and speed alerts, meeting point, route
+  playback, who-checked-on-you
+- Privacy: no location data selling; history deleted automatically after 7 days;
+  sharing can be paused at any time; account deletion from inside the app
+
+LINKS
+Website:   https://tribesentry.cloud/
+Press kit: https://tribesentry.cloud/press
+App Store: https://apps.apple.com/app/id6798410492
+Google Play: https://play.google.com/store/apps/details?id=cloud.tribesentry.app
+
+CONTACT
+Press:        info@tribesentry.cloud (subject: "Press")
+Partnerships: info@tribesentry.cloud (subject: "Partnership")
+
+NOTES FOR WRITERS
+- Write the name as "TribeSentry" (one word, capital T and capital S).
+- Crash detection is based on phone sensors. It can miss a real crash and can raise a
+  false alarm; it is not a substitute for emergency services.
+- Third-party names such as Life360 are trademarks of their owners. TribeSentry is not
+  affiliated with, endorsed by, or sponsored by them.
+- The demo clips in the press kit are silent; their captions are burned in and are in
+  English.

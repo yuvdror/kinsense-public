@@ -36,6 +36,22 @@
       "destination": "/free-family-location-sharing.html"
     },
     {
+      "source": "/offline-family-locator",
+      "destination": "/offline-family-locator.html"
+    },
+    {
+      "source": "/private-family-locator",
+      "destination": "/private-family-locator.html"
+    },
+    {
+      "source": "/partners",
+      "destination": "/partners.html"
+    },
+    {
+      "source": "/press",
+      "destination": "/press.html"
+    },
+    {
       "source": "/delete-account",
       "destination": "/delete-account.html"
     },

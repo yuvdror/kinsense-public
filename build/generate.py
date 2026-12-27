@@ -15,6 +15,7 @@ Kept deliberately dependency-free (no Jinja, no npm) so it runs anywhere and so
 Vercel needs no build step — the output is committed.
 """
 import html
+import json
 import pathlib
 import sys
 
@@ -52,8 +53,41 @@ OG_IMAGE = '\n'.join([
     f'<meta property="og:image" content="{SITE}/og.png">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="TribeSentry — private family locator with offline SOS">',
     '<meta name="twitter:card" content="summary_large_image">',
 ])
+
+
+def jsonld(obj: dict) -> str:
+    """One JSON-LD block. `<` is escaped as \\u003c so no string can close the
+    script element early; the result is still valid JSON for every parser."""
+    payload = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
+def page_jsonld(loc: dict) -> str:
+    """Structured data for a locale landing page: the organisation, the site, and
+    the app itself. Deliberately no aggregateRating — the app has no ratings to
+    claim yet, and inventing one is both dishonest and a rich-result violation.
+    The app's price is 0 because the free tier is the whole product today."""
+    url = url_for(loc["code"])
+    org = {
+        "@type": "Organization", "@id": f"{SITE}/#org", "name": "TribeSentry",
+        "url": f"{SITE}/", "logo": f"{SITE}/apple-touch-icon.png", "email": CONTACT,
+    }
+    site = {
+        "@type": "WebSite", "@id": f"{SITE}/#website", "name": "TribeSentry",
+        "url": url, "inLanguage": loc["lang"], "publisher": {"@id": f"{SITE}/#org"},
+    }
+    app = {
+        "@type": "MobileApplication", "name": "TribeSentry",
+        "operatingSystem": "iOS, Android", "applicationCategory": "UtilitiesApplication",
+        "description": loc["desc"], "url": url,
+        "installUrl": [APP_STORE_URL, PLAY_URL],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "inLanguage": loc["lang"], "publisher": {"@id": f"{SITE}/#org"},
+    }
+    return "\n".join(jsonld({"@context": "https://schema.org", **obj}) for obj in (org, site, app))
 
 
 # The three pillars are the same three concepts, in the same order, in every
@@ -113,12 +147,35 @@ SOCIAL_LINKS = [
 # Empty URLs are skipped, so the footer stays clean until an account exists.
 # Every other value is expected to be an https:// profile URL.
 
-# Search-intent landing pages. Hand-written English HTML at the repo root, because
-# they have nothing to keep in step across locales — the reason the rest of this file
-# exists. Named here so the sitemap and the in-page links share one spelling.
+# Hand-written English pages at the repo root, because they have nothing to keep in
+# step across locales — the reason the rest of this file exists. Two are search-intent
+# landing pages, two are the press kit and partner page used for outreach. Named
+# here so the sitemap and the in-page links share one spelling.
 LANDING_LIFE360 = "life360-alternative"
 LANDING_FREE = "free-family-location-sharing"
-LANDING_PAGES = [LANDING_LIFE360, LANDING_FREE]
+LANDING_OFFLINE = "offline-family-locator"
+LANDING_PRIVATE = "private-family-locator"
+LANDING_PARTNERS = "partners"
+LANDING_PRESS = "press"
+LANDING_PAGES = [
+    LANDING_LIFE360, LANDING_FREE, LANDING_OFFLINE, LANDING_PRIVATE,
+    LANDING_PARTNERS, LANDING_PRESS,
+]
+
+
+def english_resources() -> str:
+    """A second footer row of guides and outreach pages, on the English page only.
+    They are English-only (like the pages themselves), so putting English labels in
+    the other ten locales' footers would be worse than leaving them out."""
+    return f'''    <div class="links">
+      <a href="/{LANDING_OFFLINE}">Offline family locator</a>
+      <a href="/{LANDING_PRIVATE}">Private family locator</a>
+      <a href="/{LANDING_LIFE360}">Life360 alternative</a>
+      <a href="/{LANDING_FREE}">Free family location sharing</a>
+      <a href="/{LANDING_PRESS}">Press kit</a>
+      <a href="/{LANDING_PARTNERS}">Partner with us</a>
+    </div>
+'''
 
 
 def e(text: str) -> str:
@@ -325,6 +382,7 @@ def render(loc: dict) -> str:
 
     free_items = "\n".join(f"          <li>{e(i)}</li>" for i in loc["free_items"])
     footer_social = social_links()
+    footer_resources = english_resources() if code == "" else ""
 
     return f'''<!doctype html>
 <html lang="{loc["lang"]}" dir="{loc["dir"]}">
@@ -339,11 +397,17 @@ def render(loc: dict) -> str:
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url_for(code)}">
 <meta property="og:locale" content="{OG_TERRITORY[loc["lang"]]}">
+<meta property="og:site_name" content="TribeSentry">
 {OG_IMAGE}
+<meta name="twitter:title" content="{html.escape(loc["title"])}">
+<meta name="twitter:description" content="{html.escape(loc["desc"])}">
+<meta name="theme-color" content="#235feb">
+<meta name="application-name" content="TribeSentry">
 {hreflangs(code)}
 {FAVICONS}
 <link rel="stylesheet" href="{asset("style.css")}">
 <script defer src="/analytics.js"></script>
+{page_jsonld(loc)}
 </head>
 <body>
 
@@ -444,7 +508,7 @@ def render(loc: dict) -> str:
       <a href="{deletion_path(code)}">{e(DELETION[code]["h1"])}</a>
       <a href="mailto:{CONTACT}">{e(loc["footer_contact"])}</a>
     </div>
-{footer_social}    <div>&copy; TribeSentry — smart-apps</div>
+{footer_resources}{footer_social}    <div>&copy; TribeSentry — smart-apps</div>
     <p class="disclaimer">{e(loc["disclaimer"])}</p>
   </div>
 </footer>
