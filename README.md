@@ -8,6 +8,7 @@ GitHub Pages).
 | `index.html` | Marketing landing page, English — **generated** |
 | `de/`, `es/`, `fr/`, `pt/`, `ru/`, `hi/`, `ar/`, `he/`, `ja/`, `zh/` | The same page in 10 more languages — **generated** |
 | [`style.css`](style.css) | Shared stylesheet for the marketing pages |
+| [`videos/`](videos) | Silent demo clips and WebP posters for the `#demo` section |
 | [`analytics.js`](analytics.js) | First-party, cookieless pageview and store-click tracker |
 | [`api/track.mjs`](api/track.mjs) | Serverless collector that writes `web_events` to Supabase |
 | [`api/r.mjs`](api/r.mjs) | Serverless affiliate landing redirector |
@@ -46,6 +47,74 @@ boilerplate that don't belong on a web page) but they should not contradict each
 > but idiom and keyword choice are exactly what a non-native writer gets wrong, and these
 > pages are the SEO surface for those markets. Budget a native pass before promoting them.
 
+## Video demo
+
+The landing pages carry a `#demo` section between Features and Privacy: three
+CSS-framed phones playing short muted loops from the app's own store previews.
+
+| File | Source | What it shows |
+|---|---|---|
+| `videos/alerts.mp4` / `.webp` | App Store preview `store/anomaly-alerts-preview.mp4` | Late arrival, phone gone quiet, walking/driving, satellite map |
+| `videos/ring.mp4` / `.webp` | Rendered by `build/make-ring-clip.py` | Lock screen ringing from "Where is this phone?", then Stop ringing |
+| `videos/map.mp4` / `.webp` | App Store preview `store/homeward-preview.mp4` | Everyone on one map, and the path they took |
+
+All three are 720×1560 (a 6:13 phone screen), H.264 High, `yuv420p`,
+`+faststart`, no audio track, 30 fps, and 0.24–1.5 MB each. The WebP posters are
+the same size. Every claim on screen is already in the app and the listing; the
+captions are burned into the frames, so the on-screen text is **English on every
+locale** — the localised subtitle says so, while the section heading, card
+titles and descriptions are translated in `DEMO` in `build/content.py`.
+
+There is no polished ring preview in the store — only a raw Android QA recording
+with developer captions — so `ring.mp4` is rendered by `build/make-ring-clip.py`
+in the same brand-card language as the store previews: brand gradient, "FIND MY
+PHONE / Lost phone? Make it ring.", a lock screen with the exact push copy
+(`ringPayload` in the app monorepo: "📣 Where is this phone?" / "Dana is looking
+for it • Family"), a pulsing notification, a tapped "Stop ringing" action, and
+the shared "Free by default" end card. The script is not part of the site build
+and needs macOS fonts, PIL and the sibling `kinsense-monorepo` checkout; the
+resulting clip is committed.
+
+To rebuild the two re-encoded clips (run from the app monorepo root):
+
+```bash
+# alerts — 720 wide, drop audio, crf 32
+ffmpeg -i store/anomaly-alerts-preview.mp4 -an -vf scale=720:-2:flags=lanczos \
+  -c:v libx264 -preset veryslow -crf 32 -profile:v high -pix_fmt yuv420p \
+  -movflags +faststart -g 60 /path/to/kinsense-public/videos/alerts.mp4
+# map
+ffmpeg -i store/homeward-preview.mp4 -an -vf scale=720:-2:flags=lanczos \
+  -c:v libx264 -preset veryslow -crf 32 -profile:v high -pix_fmt yuv420p \
+  -movflags +faststart -g 48 /path/to/kinsense-public/videos/map.mp4
+# posters (alerts 8.3 s, map 4.6 s of the source)
+ffmpeg -ss 8.3 -i store/anomaly-alerts-preview.mp4 -frames:v 1 \
+  -vf scale=720:-2:flags=lanczos -c:v libwebp -quality 68 /path/to/kinsense-public/videos/alerts.webp
+ffmpeg -ss 4.6 -i store/homeward-preview.mp4 -frames:v 1 \
+  -vf scale=720:-2:flags=lanczos -c:v libwebp -quality 68 /path/to/kinsense-public/videos/map.webp
+```
+
+And the ring clip + poster (run from `kinsense-public/`):
+
+```bash
+/usr/bin/python3 build/make-ring-clip.py
+ffmpeg -ss 2.2 -i videos/ring.mp4 -frames:v 1 -c:v libwebp -quality 76 videos/ring.webp
+```
+
+Behaviour, handled by the inline script at the bottom of each generated page:
+
+- `preload="none"` — a clip is only fetched when its phone scrolls into view
+  (`IntersectionObserver`, 40% visible), plays muted with `loop` + `playsinline`,
+  and pauses when it leaves.
+- The corner ▶/❚❚ button is the WCAG 2.2.2 pause control; it is hidden until the
+  script adds `.js-demo` to `<html>` (with JS off the poster simply stays).
+- Under `prefers-reduced-motion: reduce` or `navigator.connection.saveData` the
+  clip does not autoplay or load; the poster shows and the button starts it.
+  If autoplay is refused by the browser the poster stays with the play button.
+- A user pause survives scrolling away and back (`data-user-paused`).
+
+`check.py` verifies every `<source src>` and `<video poster>` resolves to a file,
+so a missing clip fails the check like a broken link.
+
 ## Routing and headers
 
 `vercel.json` has to be plain JSON — Vercel validates it against a schema and rejects
@@ -75,7 +144,13 @@ here too — miss it and recovery fails silently.
 
 **`style.css` gets a one-hour cache**, not a long one: the filename carries no content
 hash, so a long `max-age` would strand visitors on an old stylesheet after a deploy.
-`analytics.js` gets the same one-hour cache for the same reason.
+`analytics.js` gets the same one-hour cache for the same reason. `/videos/*` gets a
+seven-day cache (`max-age=604800`), also unversioned — if a clip or poster is replaced,
+returning visitors can see the old one for up to a week unless the filename changes.
+
+**`media-src 'self'`** is explicit in the CSP for the demo clips. It would fall back to
+`default-src 'self'` anyway, but stating it keeps the video section from breaking the day
+someone tightens `default-src` to a different origin.
 
 ## Website analytics and social links
 

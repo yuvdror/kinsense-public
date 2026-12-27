@@ -52,9 +52,14 @@ header.site { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .logo { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--fg); text-decoration: none; }
 .logo span { color: var(--accent); }
-header.site nav { display: flex; gap: 1.25rem; font-size: .95rem; align-items: center; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .95rem; align-items: center; }
 header.site nav a { color: var(--muted); text-decoration: none; }
 header.site nav a:hover { color: var(--fg); }
+/* Narrow screens: the links may take a second line, and a long locale must wrap
+   inside the header instead of pushing the page sideways. */
+@media (max-width: 30rem) {
+  header.site nav { gap: .35rem .9rem; font-size: .9rem; }
+}
 
 /* Language picker --------------------------------------------------------- */
 .langs { position: relative; }
@@ -195,7 +200,10 @@ header.site {
 .hero > * { position: relative; z-index: 1; }
 .hero::before {
   content: ""; position: absolute; z-index: 0; pointer-events: none;
-  inset-block-start: -6rem; inset-inline-start: 50%; transform: translateX(-50%);
+  /* Physical `left` on purpose: `inset-inline-start: 50%` flips to `right: 50%`
+     under RTL, where translateX(-50%) then pushes the 100vw glow a full viewport
+     off the left edge and gives every RTL page a horizontal scrollbar. */
+  inset-block-start: -6rem; left: 50%; transform: translateX(-50%);
   width: 100vw; height: 32rem;
   background:
     radial-gradient(46rem 20rem at 50% 0%, var(--glow), transparent 72%),
@@ -318,8 +326,48 @@ section h2::after {
 }
 .js-reveal .reveal.in-view { opacity: 1; transform: none; }
 
+/* Video demo --------------------------------------------------------------
+   Three CSS-framed phones, same shell as the hero showcase. Each screen is a
+   muted looping clip with a WebP poster; the clip only loads once scrolled
+   into view (preload="none"), and the corner button — hidden until the inline
+   script adds .js-demo — pauses and resumes it. */
+.demo-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start;
+}
+.demo-card { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.demo-phone {
+  position: relative; width: min(100%, 15rem);
+  border-radius: 1.9rem; padding: .38rem;
+  background: linear-gradient(160deg, #3a3f47, #16181c 60%);
+  box-shadow: var(--shadow-lg);
+}
+.demo-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 6 / 13;
+  object-fit: cover; border-radius: 1.52rem; background: #0d0f12;
+}
+.demo-toggle {
+  display: none; position: absolute; inset-block-end: .85rem; inset-inline-end: .85rem;
+  width: 2.4rem; height: 2.4rem; padding: 0;
+  align-items: center; justify-content: center;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .24);
+  background: rgba(14, 16, 20, .72); color: #fff;
+  font-size: .74rem; line-height: 1; cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background-color .18s ease, transform .18s ease;
+}
+.js-demo .demo-toggle { display: inline-flex; }
+.demo-toggle:hover { background: rgba(14, 16, 20, .9); transform: scale(1.06); }
+.demo-card figcaption { margin-top: 1.15rem; max-width: 24rem; }
+.demo-card h3 { margin: 0 0 .35rem; font-size: 1.02rem; }
+.demo-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+@media (max-width: 46rem) {
+  .demo-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+  .demo-phone { width: min(100%, 15rem); }
+}
+
 /* The gradient button drops the UA outline's contrast, so state it. */
-a:focus-visible, .btn:focus-visible, summary:focus-visible {
+a:focus-visible, .btn:focus-visible, summary:focus-visible, .demo-toggle:focus-visible {
   outline: 2px solid var(--brand-2); outline-offset: 3px; border-radius: 6px;
 }
 
@@ -327,7 +375,8 @@ a:focus-visible, .btn:focus-visible, summary:focus-visible {
   html { scroll-behavior: auto; }
   .hero h1, .hero p.lede, .hero .cta, .hero .note { animation: none; }
   .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .pillar, .plan, .phone, .pillar .icon { transition: none; }
+  .btn, .pillar, .plan, .phone, .pillar .icon, .demo-toggle { transition: none; }
+  .demo-toggle:hover { transform: none; }
   .btn:hover, .pillar:hover, .plan:hover { transform: none; }
   .showcase:hover .phone-lead { transform: none; }
 }

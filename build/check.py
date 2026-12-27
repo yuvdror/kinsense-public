@@ -27,6 +27,7 @@ class Doc(HTMLParser):
         super().__init__()
         self.stack, self.unbalanced = [], []
         self.ids, self.links, self.hreflangs = set(), [], []
+        self.assets = []
         self.lang = self.dir = None
         self.robots = ""
 
@@ -47,6 +48,12 @@ class Doc(HTMLParser):
                 self.hreflangs.append((a["hreflang"], a.get("href", "")))
             elif a.get("rel") == "stylesheet":
                 self.links.append(a.get("href", ""))
+        # Media sources sit outside <a>/<link>, so a missing clip or poster would
+        # otherwise slip past the link check and only surface as a dead poster.
+        if tag == "source" and "src" in a:
+            self.assets.append(a["src"])
+        if tag == "video" and "poster" in a:
+            self.assets.append(a["poster"])
         if tag not in VOID:
             self.stack.append(tag)
 
@@ -141,6 +148,11 @@ def main() -> int:
             target = resolve(href, rw)
             if target is not None and not target.exists():
                 errors.append(f"{rp}: broken link {href} -> {target.relative_to(ROOT)}")
+
+        for src in d.assets:
+            target = resolve(src, rw)
+            if target is not None and not target.exists():
+                errors.append(f"{rp}: missing media {src} -> {target.relative_to(ROOT)}")
 
     # hreflang must be reciprocal across the generated locale pages, and every
     # alternate must point at a page that exists.

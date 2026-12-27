@@ -760,6 +760,138 @@ LOCALES = [
 ]
 
 
+# Video demo section ("#demo" on the landing pages). Short silent clips: two are
+# re-encodes of the app's store previews and the ring clip is rendered by
+# build/make-ring-clip.py in the same brand-card style. The on-screen text is
+# English on every locale — the subtitle says so, and each card's title and
+# description are translated. Keyed by the same `code` as LOCALES; `videos` is a
+# list of (title, body) in the fixed clip order render_demo() defines (alerts,
+# ring, map).
+DEMO = {
+    "": {
+        "h2": "See it in action",
+        "sub": "Three short silent clips from the app. Everything you need to know is written on screen.",
+        "nav": "Video",
+        "videos": [
+            ("Alerts that explain themselves", "A late arrival, a phone that's gone quiet, and who's walking or driving — all on one satellite map."),
+            ("Ring a family member's phone", "If they've misplaced it, they get a notification and the phone rings — screen off, still ringing."),
+            ("Everyone on one map", "Live location for your whole tribe, and the path they actually took."),
+        ],
+        "play": "Play video", "pause": "Pause video",
+    },
+    "de": {
+        "h2": "In Aktion",
+        "sub": "Drei kurze stumme Clips aus der App. Die Texte im Clip sind auf Englisch.",
+        "nav": "Video",
+        "videos": [
+            ("Benachrichtigungen, die sich selbst erklären", "Verspätete Ankunft, ein still gewordenes Handy und wer zu Fuß oder mit dem Auto unterwegs ist — alles auf einer Satellitenkarte."),
+            ("Das Handy eines Familienmitglieds klingeln lassen", "Ist es verlegt, kommt eine Benachrichtigung und das Handy klingelt — auch mit ausgeschaltetem Bildschirm."),
+            ("Alle auf einer Karte", "Live-Standort für den ganzen Stamm und der Weg, den ihr tatsächlich zurückgelegt habt."),
+        ],
+        "play": "Video abspielen", "pause": "Video pausieren",
+    },
+    "es": {
+        "h2": "Míralo en acción",
+        "sub": "Tres clips cortos y sin sonido de la app. El texto del vídeo está en inglés.",
+        "nav": "Vídeo",
+        "videos": [
+            ("Avisos que se explican solos", "Una llegada tarde, un teléfono que se ha quedado callado y quién va a pie o en coche: todo en un mapa satelital."),
+            ("Hacer sonar el teléfono de un familiar", "Si lo ha perdido, recibe un aviso y el teléfono suena, incluso con la pantalla apagada."),
+            ("Todos en un solo mapa", "Ubicación en vivo para todo tu grupo y el camino que realmente hizo."),
+        ],
+        "play": "Reproducir vídeo", "pause": "Pausar vídeo",
+    },
+    "fr": {
+        "h2": "Voyez-le en action",
+        "sub": "Trois courts clips muets de l'application. Le texte des clips est en anglais.",
+        "nav": "Vidéo",
+        "videos": [
+            ("Des alertes qui s'expliquent d'elles-mêmes", "Une arrivée en retard, un téléphone devenu silencieux et qui marche ou conduit — sur une seule carte satellite."),
+            ("Faire sonner le téléphone d'un proche", "S'il l'a égaré, il reçoit une notification et le téléphone sonne — même écran éteint."),
+            ("Tout le monde sur une seule carte", "La position en direct de toute votre tribu, et le trajet réellement parcouru."),
+        ],
+        "play": "Lire la vidéo", "pause": "Mettre la vidéo en pause",
+    },
+    "pt": {
+        "h2": "Veja em ação",
+        "sub": "Três clipes curtos e sem som do app. O texto dos clipes está em inglês.",
+        "nav": "Vídeo",
+        "videos": [
+            ("Alertas que se explicam sozinhos", "Chegada atrasada, celular que ficou silencioso e quem está a pé ou dirigindo — tudo em um mapa de satélite."),
+            ("Fazer o celular de um familiar tocar", "Se a pessoa perdeu o celular, ela recebe uma notificação e o aparelho toca — mesmo com a tela desligada."),
+            ("Todo mundo em um só mapa", "Localização ao vivo de toda a sua tribo e o caminho que vocês realmente fizeram."),
+        ],
+        "play": "Reproduzir vídeo", "pause": "Pausar vídeo",
+    },
+    "ru": {
+        "h2": "Посмотрите в деле",
+        "sub": "Три коротких ролика из приложения без звука. Текст в роликах — на английском.",
+        "nav": "Видео",
+        "videos": [
+            ("Уведомления, которые всё объясняют", "Позднее прибытие, замолчавший телефон и кто идёт пешком, а кто едет — всё на одной спутниковой карте."),
+            ("Заставить телефон близкого зазвонить", "Если он потерялся, придёт уведомление, и телефон зазвонит — даже с выключенным экраном."),
+            ("Все на одной карте", "Живое местоположение всей семьи и путь, который вы действительно прошли."),
+        ],
+        "play": "Воспроизвести видео", "pause": "Приостановить видео",
+    },
+    "hi": {
+        "h2": "इसे काम करते हुए देखें",
+        "sub": "ऐप की तीन छोटी, बिना आवाज़ वाली क्लिप। क्लिप में लिखा टेक्स्ट अंग्रेज़ी में है।",
+        "nav": "वीडियो",
+        "videos": [
+            ("ऐसे अलर्ट जो खुद समझा देते हैं", "देर से पहुँचना, चुप हो गया फ़ोन, और कौन पैदल है या गाड़ी चला रहा है — सब एक सैटेलाइट मैप पर।"),
+            ("परिवार के किसी सदस्य का फ़ोन बजाएँ", "फ़ोन कहीं रखा भूल गए हों, तो उन्हें नोटिफ़िकेशन मिलता है और फ़ोन बजता है — स्क्रीन बंद होने पर भी।"),
+            ("सब एक ही मैप पर", "पूरे ट्राइब का लाइव लोकेशन, और वह रास्ता जो सच में तय हुआ।"),
+        ],
+        "play": "वीडियो चलाएँ", "pause": "वीडियो रोकें",
+    },
+    "ar": {
+        "h2": "شاهده أثناء العمل",
+        "sub": "ثلاثة مقاطع قصيرة صامتة من التطبيق. النص داخل المقاطع بالإنجليزية.",
+        "nav": "فيديو",
+        "videos": [
+            ("تنبيهات تشرح نفسها", "وصول متأخر، وهاتف صامت، ومن يمشي ومن يقود — كل ذلك على خريطة واحدة بالأقمار الصناعية."),
+            ("اطلب رنين هاتف أحد أفراد العائلة", "إذا أضاعه، يصله إشعار ويرن الهاتف — حتى والشاشة مغلقة."),
+            ("الجميع على خريطة واحدة", "الموقع المباشر لكل أفراد مجموعتك، والمسار الذي سلكتموه فعلًا."),
+        ],
+        "play": "تشغيل الفيديو", "pause": "إيقاف الفيديو مؤقتًا",
+    },
+    "he": {
+        "h2": "לראות את זה בפעולה",
+        "sub": "שלושה קטעים קצרים בלי קול מהאפליקציה. הטקסט בסרטונים באנגלית.",
+        "nav": "וידאו",
+        "videos": [
+            ("התראות שמסבירות את עצמן", "הגעה באיחור, טלפון ששתק, ומי הולך ברגל ומי נוהג — הכול על מפת לוויין אחת."),
+            ("להשמיע צלצול בטלפון של בן משפחה", "אם הוא אבד, מגיעה התראה והטלפון מצלצל — גם כשהמסך כבוי."),
+            ("כולם על מפה אחת", "מיקום חי לכל השבט, והמסלול שבאמת עשיתם."),
+        ],
+        "play": "נגן סרטון", "pause": "השהה סרטון",
+    },
+    "ja": {
+        "h2": "実際の動きを見る",
+        "sub": "アプリの短い無音クリップを3本。クリップ内のテキストは英語です。",
+        "nav": "動画",
+        "videos": [
+            ("説明のいらない通知", "到着の遅れ、静かになったスマホ、徒歩か車かの見分けを、ひとつの衛星地図に表示します。"),
+            ("家族のスマホを鳴らす", "スマホが見当たらないとき、通知が届いて端末が鳴ります。画面がオフでも鳴り続けます。"),
+            ("全員をひとつの地図に", "家族全員の現在地と、実際に通ったルートを表示します。"),
+        ],
+        "play": "動画を再生", "pause": "動画を一時停止",
+    },
+    "zh": {
+        "h2": "看看实际效果",
+        "sub": "来自应用的三段无声音短视频。视频中的文字为英文。",
+        "nav": "视频",
+        "videos": [
+            ("一看就懂的提醒", "迟到未到、手机突然安静，以及谁在步行、谁在开车——都在同一张卫星地图上。"),
+            ("让家人的手机响铃", "手机找不到时，对方会收到通知，手机随即响铃——即使屏幕关闭也会持续响。"),
+            ("所有人在同一张地图上", "全组的实时位置，以及你们实际走过的路线。"),
+        ],
+        "play": "播放视频", "pause": "暂停视频",
+    },
+}
+
+
 # Account-deletion page. Play requires a publicly reachable URL describing how to
 # delete an account and what gets removed — separate from, and in addition to, the
 # in-app flow. Apple has no equivalent URL requirement, but linking one does no harm.

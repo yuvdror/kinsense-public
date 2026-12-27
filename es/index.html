@@ -41,6 +41,7 @@
     <a class="logo" href="/">Tribe<span>Sentry</span></a>
     <nav>
       <a href="#features">Funciones</a>
+      <a href="#demo">Vídeo</a>
       <a href="#privacy">Privacidad</a>
       <a href="#compare">Comparar</a>
       <a href="#pricing">Precios</a>
@@ -159,6 +160,51 @@
   </div>
 </section>
 
+<section id="demo" class="reveal">
+  <div class="wrap">
+    <h2>Míralo en acción</h2>
+    <p class="sub">Tres clips cortos y sin sonido de la app. El texto del vídeo está en inglés.</p>
+    <div class="demo-grid">
+      <figure class="demo-card">
+        <div class="demo-phone">
+          <video class="demo-video" poster="/videos/alerts.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="Avisos que se explican solos" data-demo>
+            <source src="/videos/alerts.mp4" type="video/mp4">
+          </video>
+          <button class="demo-toggle" type="button" aria-label="Reproducir vídeo" data-play="Reproducir vídeo" data-pause="Pausar vídeo"><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption>
+          <h3>Avisos que se explican solos</h3>
+          <p>Una llegada tarde, un teléfono que se ha quedado callado y quién va a pie o en coche: todo en un mapa satelital.</p>
+        </figcaption>
+      </figure>
+      <figure class="demo-card">
+        <div class="demo-phone">
+          <video class="demo-video" poster="/videos/ring.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="Hacer sonar el teléfono de un familiar" data-demo>
+            <source src="/videos/ring.mp4" type="video/mp4">
+          </video>
+          <button class="demo-toggle" type="button" aria-label="Reproducir vídeo" data-play="Reproducir vídeo" data-pause="Pausar vídeo"><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption>
+          <h3>Hacer sonar el teléfono de un familiar</h3>
+          <p>Si lo ha perdido, recibe un aviso y el teléfono suena, incluso con la pantalla apagada.</p>
+        </figcaption>
+      </figure>
+      <figure class="demo-card">
+        <div class="demo-phone">
+          <video class="demo-video" poster="/videos/map.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="Todos en un solo mapa" data-demo>
+            <source src="/videos/map.mp4" type="video/mp4">
+          </video>
+          <button class="demo-toggle" type="button" aria-label="Reproducir vídeo" data-play="Reproducir vídeo" data-pause="Pausar vídeo"><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption>
+          <h3>Todos en un solo mapa</h3>
+          <p>Ubicación en vivo para todo tu grupo y el camino que realmente hizo.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="privacy" class="reveal">
   <div class="wrap">
     <h2>Tu ubicación no es el producto</h2>
@@ -273,6 +319,61 @@
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<!-- Video demo. Clips are muted, loop, and play only while on screen; the
+     button in the corner is the pause control WCAG 2.2.2 asks for. Nothing
+     autoplays under prefers-reduced-motion or Save-Data — the poster shows
+     and the button starts the clip instead. If autoplay is refused (iOS Low
+     Power, some data-saver modes) the promise rejects silently and the poster
+     with its play button stays. -->
+<script>
+(function () {
+  var phones = document.querySelectorAll('.demo-phone');
+  if (!phones.length) return;
+  document.documentElement.classList.add('js-demo');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var conserve = reduce || Boolean(conn && conn.saveData);
+
+  function paint(btn, playing) {
+    btn.firstChild.textContent = playing ? '❚❚' : '▶';
+    btn.setAttribute('aria-label', playing ? btn.getAttribute('data-pause') : btn.getAttribute('data-play'));
+  }
+
+  phones.forEach(function (phone) {
+    var video = phone.querySelector('video[data-demo]');
+    var btn = phone.querySelector('.demo-toggle');
+    if (!video || !btn) return;
+    btn.addEventListener('click', function () {
+      if (video.paused) {
+        delete video.dataset.userPaused;
+        video.muted = true;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        video.dataset.userPaused = '1';
+        video.pause();
+      }
+    });
+    video.addEventListener('play', function () { paint(btn, true); });
+    video.addEventListener('pause', function () { paint(btn, false); });
+    if (conserve || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (video.dataset.userPaused) return;
+          video.muted = true;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.4 });
+    io.observe(phone);
+  });
 })();
 </script>
 

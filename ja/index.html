@@ -41,6 +41,7 @@
     <a class="logo" href="/">Tribe<span>Sentry</span></a>
     <nav>
       <a href="#features">機能</a>
+      <a href="#demo">動画</a>
       <a href="#privacy">プライバシー</a>
       <a href="#compare">比較</a>
       <a href="#pricing">料金</a>
@@ -159,6 +160,51 @@
   </div>
 </section>
 
+<section id="demo" class="reveal">
+  <div class="wrap">
+    <h2>実際の動きを見る</h2>
+    <p class="sub">アプリの短い無音クリップを3本。クリップ内のテキストは英語です。</p>
+    <div class="demo-grid">
+      <figure class="demo-card">
+        <div class="demo-phone">
+          <video class="demo-video" poster="/videos/alerts.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="説明のいらない通知" data-demo>
+            <source src="/videos/alerts.mp4" type="video/mp4">
+          </video>
+          <button class="demo-toggle" type="button" aria-label="動画を再生" data-play="動画を再生" data-pause="動画を一時停止"><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption>
+          <h3>説明のいらない通知</h3>
+          <p>到着の遅れ、静かになったスマホ、徒歩か車かの見分けを、ひとつの衛星地図に表示します。</p>
+        </figcaption>
+      </figure>
+      <figure class="demo-card">
+        <div class="demo-phone">
+          <video class="demo-video" poster="/videos/ring.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="家族のスマホを鳴らす" data-demo>
+            <source src="/videos/ring.mp4" type="video/mp4">
+          </video>
+          <button class="demo-toggle" type="button" aria-label="動画を再生" data-play="動画を再生" data-pause="動画を一時停止"><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption>
+          <h3>家族のスマホを鳴らす</h3>
+          <p>スマホが見当たらないとき、通知が届いて端末が鳴ります。画面がオフでも鳴り続けます。</p>
+        </figcaption>
+      </figure>
+      <figure class="demo-card">
+        <div class="demo-phone">
+          <video class="demo-video" poster="/videos/map.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="全員をひとつの地図に" data-demo>
+            <source src="/videos/map.mp4" type="video/mp4">
+          </video>
+          <button class="demo-toggle" type="button" aria-label="動画を再生" data-play="動画を再生" data-pause="動画を一時停止"><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption>
+          <h3>全員をひとつの地図に</h3>
+          <p>家族全員の現在地と、実際に通ったルートを表示します。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="privacy" class="reveal">
   <div class="wrap">
     <h2>あなたの位置情報は商品ではありません</h2>
@@ -273,6 +319,61 @@
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<!-- Video demo. Clips are muted, loop, and play only while on screen; the
+     button in the corner is the pause control WCAG 2.2.2 asks for. Nothing
+     autoplays under prefers-reduced-motion or Save-Data — the poster shows
+     and the button starts the clip instead. If autoplay is refused (iOS Low
+     Power, some data-saver modes) the promise rejects silently and the poster
+     with its play button stays. -->
+<script>
+(function () {
+  var phones = document.querySelectorAll('.demo-phone');
+  if (!phones.length) return;
+  document.documentElement.classList.add('js-demo');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var conserve = reduce || Boolean(conn && conn.saveData);
+
+  function paint(btn, playing) {
+    btn.firstChild.textContent = playing ? '❚❚' : '▶';
+    btn.setAttribute('aria-label', playing ? btn.getAttribute('data-pause') : btn.getAttribute('data-play'));
+  }
+
+  phones.forEach(function (phone) {
+    var video = phone.querySelector('video[data-demo]');
+    var btn = phone.querySelector('.demo-toggle');
+    if (!video || !btn) return;
+    btn.addEventListener('click', function () {
+      if (video.paused) {
+        delete video.dataset.userPaused;
+        video.muted = true;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        video.dataset.userPaused = '1';
+        video.pause();
+      }
+    });
+    video.addEventListener('play', function () { paint(btn, true); });
+    video.addEventListener('pause', function () { paint(btn, false); });
+    if (conserve || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (video.dataset.userPaused) return;
+          video.muted = true;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.4 });
+    io.observe(phone);
+  });
 })();
 </script>
 

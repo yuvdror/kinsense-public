@@ -19,7 +19,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from content import CONTACT, DELETION, LOCALES, SITE  # noqa: E402
+from content import CONTACT, DELETION, DEMO, LOCALES, SITE  # noqa: E402
 
 ROOT = pathlib.Path(__file__).parent.parent
 
@@ -248,6 +248,53 @@ def render_compare(loc: dict) -> str:
 </section>'''
 
 
+# The three clips in the #demo section, in the fixed order the DEMO["videos"]
+# tuples are written in (alerts, ring, map). Each lives at /videos/<slug>.mp4 with
+# a same-named WebP poster, both 720 px wide and silent — the captions are burned
+# into the frames (two re-encodes of the store previews, one ring clip rendered by
+# make-ring-clip.py in the same brand-card style), so no audio track is shipped
+# and the clip is understood with sound off. Details are in README.md.
+DEMO_CLIPS = [
+    ("alerts", 720, 1560),
+    ("ring", 720, 1560),
+    ("map", 720, 1560),
+]
+
+
+def render_demo(loc: dict) -> str:
+    """The video section: three CSS-framed phones, each showing a poster until
+    scrolled into view (or clicked, under reduced motion / Save-Data). The
+    pause/play button is revealed by .js-demo so it only exists when the inline
+    script that drives it actually ran; with JS off the poster stays put."""
+    d = DEMO[loc["code"]]
+    cards = []
+    for (slug, w, h), (title, body) in zip(DEMO_CLIPS, d["videos"]):
+        cards.append(
+            f'''      <figure class="demo-card">
+        <div class="demo-phone">
+          <video class="demo-video" poster="{asset(f"videos/{slug}.webp")}" width="{w}" height="{h}" muted loop playsinline preload="none" aria-label="{e(title)}" data-demo>
+            <source src="{asset(f"videos/{slug}.mp4")}" type="video/mp4">
+          </video>
+          <button class="demo-toggle" type="button" aria-label="{e(d["play"])}" data-play="{e(d["play"])}" data-pause="{e(d["pause"])}"><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption>
+          <h3>{e(title)}</h3>
+          <p>{e(body)}</p>
+        </figcaption>
+      </figure>'''
+        )
+    cards_md = "\n".join(cards)
+    return f'''<section id="demo" class="reveal">
+  <div class="wrap">
+    <h2>{e(d["h2"])}</h2>
+    <p class="sub">{e(d["sub"])}</p>
+    <div class="demo-grid">
+{cards_md}
+    </div>
+  </div>
+</section>'''
+
+
 def render(loc: dict) -> str:
     code = loc["code"]
     privacy_href = "/privacy"
@@ -305,6 +352,7 @@ def render(loc: dict) -> str:
     <a class="logo" href="{rel("")}">Tribe<span>Sentry</span></a>
     <nav>
       <a href="#features">{e(loc["nav"][0])}</a>
+      <a href="#demo">{e(DEMO[code]["nav"])}</a>
       <a href="#privacy">{e(loc["nav"][1])}</a>
       <a href="#compare">{e(loc["nav"][2])}</a>
       <a href="#pricing">{e(loc["nav"][3])}</a>
@@ -354,6 +402,8 @@ def render(loc: dict) -> str:
     </div>
   </div>
 </section>
+
+{render_demo(loc)}
 
 <section id="privacy" class="reveal">
   <div class="wrap">
@@ -421,6 +471,61 @@ def render(loc: dict) -> str:
     }});
   }}, {{ rootMargin: '0px 0px -10% 0px', threshold: 0.08 }});
   els.forEach(function (el) {{ io.observe(el); }});
+}})();
+</script>
+
+<!-- Video demo. Clips are muted, loop, and play only while on screen; the
+     button in the corner is the pause control WCAG 2.2.2 asks for. Nothing
+     autoplays under prefers-reduced-motion or Save-Data — the poster shows
+     and the button starts the clip instead. If autoplay is refused (iOS Low
+     Power, some data-saver modes) the promise rejects silently and the poster
+     with its play button stays. -->
+<script>
+(function () {{
+  var phones = document.querySelectorAll('.demo-phone');
+  if (!phones.length) return;
+  document.documentElement.classList.add('js-demo');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var conserve = reduce || Boolean(conn && conn.saveData);
+
+  function paint(btn, playing) {{
+    btn.firstChild.textContent = playing ? '❚❚' : '▶';
+    btn.setAttribute('aria-label', playing ? btn.getAttribute('data-pause') : btn.getAttribute('data-play'));
+  }}
+
+  phones.forEach(function (phone) {{
+    var video = phone.querySelector('video[data-demo]');
+    var btn = phone.querySelector('.demo-toggle');
+    if (!video || !btn) return;
+    btn.addEventListener('click', function () {{
+      if (video.paused) {{
+        delete video.dataset.userPaused;
+        video.muted = true;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {{}});
+      }} else {{
+        video.dataset.userPaused = '1';
+        video.pause();
+      }}
+    }});
+    video.addEventListener('play', function () {{ paint(btn, true); }});
+    video.addEventListener('pause', function () {{ paint(btn, false); }});
+    if (conserve || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {{
+      entries.forEach(function (entry) {{
+        if (entry.isIntersecting) {{
+          if (video.dataset.userPaused) return;
+          video.muted = true;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {{}});
+        }} else if (!video.paused) {{
+          video.pause();
+        }}
+      }});
+    }}, {{ threshold: 0.4 }});
+    io.observe(phone);
+  }});
 }})();
 </script>
 
