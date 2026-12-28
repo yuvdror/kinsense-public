@@ -16,7 +16,7 @@ GitHub Pages).
 | [`press-kit/`](press-kit) | Plain-text fact sheet and zip of brand assets/screenshots/clips |
 | [`llms.txt`](llms.txt) | Concise product summary and key links for AI crawlers |
 | [`style.css`](style.css) | Shared stylesheet for the marketing pages |
-| [`videos/`](videos) | Silent demo clips and WebP posters for the `#demo` section |
+| [`videos/`](videos) | Silent demo clips, WebP posters, and the hero background loop |
 | [`analytics.js`](analytics.js) | First-party, cookieless pageview and store-click tracker |
 | [`api/track.mjs`](api/track.mjs) | Serverless collector that writes `web_events` to Supabase |
 | [`api/r.mjs`](api/r.mjs) | Serverless affiliate landing redirector |
@@ -83,9 +83,15 @@ CSS-framed phones playing short muted loops from the app's own store previews.
 | `videos/alerts.mp4` / `.webp` | App Store preview `store/anomaly-alerts-preview.mp4` | Late arrival, phone gone quiet, walking/driving, satellite map |
 | `videos/ring.mp4` / `.webp` | Rendered by `build/make-ring-clip.py` | Lock screen ringing from "Where is this phone?", then Stop ringing |
 | `videos/map.mp4` / `.webp` | App Store preview `store/homeward-preview.mp4` | Everyone on one map, and the path they took |
+| `videos/hero-bg.mp4` / `.webp` | Derived from `videos/map.mp4` (16:9 centre crop, blurred) | Looping background behind the hero; poster is also its CSS fallback |
 
-All three are 720×1560 (a 6:13 phone screen), H.264 High, `yuv420p`,
-`+faststart`, no audio track, 30 fps, and 0.24–1.5 MB each. The WebP posters are
+The hero is a full-width section: the pitch and store buttons sit beside a
+phone playing the `map` clip (same `.demo-phone` machinery as `#demo`), over
+the blurred `hero-bg` loop darkened by a shade gradient. On narrow screens
+the background video is never fetched — only its poster shows.
+
+All three phone clips are 720×1560 (a 6:13 phone screen), H.264 High, `yuv420p`,
+`+faststart`, no audio track, 24–30 fps, and 0.24–1.6 MB each. The WebP posters are
 the same size. Every claim on screen is already in the app and the listing; the
 captions are burned into the frames, so the on-screen text is **English on every
 locale** — the localised subtitle says so, while the section heading, card
@@ -126,6 +132,19 @@ And the ring clip + poster (run from `kinsense-public/`):
 ffmpeg -ss 2.2 -i videos/ring.mp4 -frames:v 1 -c:v libwebp -quality 76 videos/ring.webp
 ```
 
+And the hero background (also from `kinsense-public/`). The window matters:
+`map.mp4` opens and closes with blue brand cards, so only the street scene
+between them is usable:
+
+```bash
+# 7.3 s from the street scene (source 2.5-9.8 s), 16:9 centre crop, blurred
+ffmpeg -ss 2.5 -i videos/map.mp4 -t 7.3 \
+  -vf "crop=720:405:0:578,scale=1280:720:flags=lanczos,gblur=sigma=16,eq=saturation=1.06:brightness=-0.05,fps=24" \
+  -an -c:v libx264 -preset slow -crf 38 -profile:v high -pix_fmt yuv420p \
+  -movflags +faststart videos/hero-bg.mp4
+ffmpeg -ss 2.5 -i videos/hero-bg.mp4 -frames:v 1 -c:v libwebp -quality 62 videos/hero-bg.webp
+```
+
 Behaviour, handled by the inline script at the bottom of each generated page:
 
 - `preload="none"` — a clip is only fetched when its phone scrolls into view
@@ -137,6 +156,9 @@ Behaviour, handled by the inline script at the bottom of each generated page:
   clip does not autoplay or load; the poster shows and the button starts it.
   If autoplay is refused by the browser the poster stays with the play button.
 - A user pause survives scrolling away and back (`data-user-paused`).
+- The hero background loop has no button (it is decorative and `aria-hidden`):
+  it plays only on viewports ≥46rem wide, pauses when the hero scrolls away,
+  and never starts under reduced-motion/Save-Data — there the poster shows.
 
 `check.py` verifies every `<source src>` and `<video poster>` resolves to a file,
 so a missing clip fails the check like a broken link.

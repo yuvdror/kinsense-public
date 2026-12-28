@@ -74,33 +74,46 @@
   </div>
 </header>
 
-<div class="wrap">
-  <div class="hero">
-    <h1>Знать, что они дошли. Даже без связи.</h1>
-    <p class="lede">Геолокация, SOS и определение аварии для семьи. Скачайте карты заранее, и всё продолжит работать там, где связь заканчивается: туннель по дороге в школу, кемпинг, поездка за границу с выключенным роумингом.</p>
-    <div class="cta">
-      <!-- Two store buttons, both primary: favouring one platform is exactly the bug
-           this replaced. The visible labels are the store names, which are brand names
-           and are not translated — same rule as the compare table's column heads. The
-           translated call to action survives as the accessible name, so a screen reader
-           still hears "Get TribeSentry", not a bare "App Store". -->
-      <a class="btn btn-primary" href="https://apps.apple.com/app/id6798410492" aria-label="Установить TribeSentry — App Store">App Store</a>
-      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=cloud.tribesentry.app" aria-label="Установить TribeSentry — Google Play">Google Play</a>
-      <a class="btn btn-secondary" href="#privacy">Что мы делаем с вашими данными</a>
+<!-- Hero: full-width video background (a blurred, darkened loop derived
+     from the map clip — see README) under a two-column layout: the pitch and
+     store buttons beside a playing phone. The background is decorative
+     (aria-hidden, no controls); like the demo clips it never autoplays under
+     prefers-reduced-motion or Save-Data, and on narrow screens only its
+     poster is fetched. The phone reuses the #demo machinery (.demo-phone /
+     data-demo), so the same script and pause button drive it. -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <video class="hero-bg-video" poster="/videos/hero-bg.webp" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1" data-hero-bg>
+      <source src="/videos/hero-bg.mp4" type="video/mp4">
+    </video>
+    <div class="hero-bg-shade"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>Знать, что они дошли. Даже без связи.</h1>
+      <p class="lede">Геолокация, SOS и определение аварии для семьи. Скачайте карты заранее, и всё продолжит работать там, где связь заканчивается: туннель по дороге в школу, кемпинг, поездка за границу с выключенным роумингом.</p>
+      <div class="cta">
+        <!-- Two store buttons, both primary: favouring one platform is exactly the bug
+             this replaced. The visible labels are the store names, which are brand names
+             and are not translated — same rule as the compare table's column heads. The
+             translated call to action survives as the accessible name, so a screen reader
+             still hears "Get TribeSentry", not a bare "App Store". -->
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6798410492" aria-label="Установить TribeSentry — App Store">App Store</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=cloud.tribesentry.app" aria-label="Установить TribeSentry — Google Play">Google Play</a>
+        <a class="btn btn-secondary" href="#privacy">Что мы делаем с вашими данными</a>
+      </div>
+      <p class="note">Android и iPhone · 11 языков · SOS и определение аварии бесплатны</p>
     </div>
-    <p class="note">Android и iPhone · 11 языков · SOS и определение аварии бесплатны</p>
+    <div class="hero-phone demo-phone">
+      <video class="demo-video" poster="/videos/map.webp" width="720" height="1560" muted loop playsinline preload="none" fetchpriority="high" aria-label="Все на одной карте" data-demo>
+        <source src="/videos/map.mp4" type="video/mp4">
+      </video>
+      <button class="demo-toggle" type="button" aria-label="Воспроизвести видео" data-play="Воспроизвести видео" data-pause="Приостановить видео"><span aria-hidden="true">▶</span></button>
+    </div>
   </div>
+</section>
 
-  <!-- Real App Store screenshots in CSS-drawn device frames. Shipped at 2x of
-       their display width as WebP (~40 KB each, against 1.6 MB for the source
-       PNGs), and the two flanking phones are aria-hidden because all three show
-       the same product — one accessible name is enough. -->
-  <div class="showcase reveal" role="img" aria-label="Приложение TribeSentry: живая карта семьи, воспроизведение маршрутов и сохранённые территории">
-    <figure class="phone phone-side"><img src="/shots/trail.webp" width="520" height="1130" alt="" aria-hidden="true" loading="lazy" decoding="async"></figure>
-    <figure class="phone phone-lead"><img src="/shots/live-map.webp" width="520" height="1130" alt="" loading="eager" decoding="async" fetchpriority="high"></figure>
-    <figure class="phone phone-side"><img src="/shots/territories.webp" width="520" height="1130" alt="" aria-hidden="true" loading="lazy" decoding="async"></figure>
-  </div>
-
+<div class="wrap">
   <div class="pillars reveal">
     <div class="pillar">
       <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5Z"/><path d="M9 4v13"/><path d="M15 6.5v13"/></svg></span>
@@ -383,6 +396,27 @@
     }, { threshold: 0.4 });
     io.observe(phone);
   });
+
+  // Hero background loop. Decorative, so no button: it simply never starts
+  // under reduced-motion / Save-Data (conserve) or on narrow screens, where
+  // the poster's CSS background carries the section instead. Pauses once the
+  // hero scrolls away.
+  var bg = document.querySelector('video[data-hero-bg]');
+  if (bg && !conserve && window.matchMedia && window.matchMedia('(min-width: 46rem)').matches) {
+    function bgPlay() { bg.muted = true; var p = bg.play(); if (p && p.catch) p.catch(function () {}); }
+    var heroEl = bg.closest ? bg.closest('.hero') : null;
+    if (heroEl && 'IntersectionObserver' in window) {
+      var bgIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) bgPlay();
+          else if (!bg.paused) bg.pause();
+        });
+      }, { threshold: 0.05 });
+      bgIO.observe(heroEl);
+    } else {
+      bgPlay();
+    }
+  }
 })();
 </script>
 

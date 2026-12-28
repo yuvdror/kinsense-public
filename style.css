@@ -191,33 +191,65 @@ header.site {
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
-/* Hero --------------------------------------------------------------------
-   The glow is explicitly layered (isolate + z-index 0/1) rather than sitting at
-   z-index:-1, which only works because a body background propagates to the
-   canvas — true per spec, and quietly broken by anyone who later gives <html> a
-   background. */
-.hero { padding: var(--step) 0 2.5rem; position: relative; isolation: isolate; }
-.hero > * { position: relative; z-index: 1; }
-.hero::before {
-  content: ""; position: absolute; z-index: 0; pointer-events: none;
-  /* Physical `left` on purpose: `inset-inline-start: 50%` flips to `right: 50%`
-     under RTL, where translateX(-50%) then pushes the 100vw glow a full viewport
-     off the left edge and gives every RTL page a horizontal scrollbar. */
-  inset-block-start: -6rem; left: 50%; transform: translateX(-50%);
-  width: 100vw; height: 32rem;
-  background:
-    radial-gradient(46rem 20rem at 50% 0%, var(--glow), transparent 72%),
-    radial-gradient(24rem 14rem at 76% 26%, rgba(42,230,185,.10), transparent 72%);
+/* Hero -------------------------------------------------------------------- */
+/* The hero is a full-width section over a looping video background: a
+   blurred, darkened crop of the map clip (videos/hero-bg.mp4, poster
+   hero-bg.webp), with the shade gradient keeping white copy readable in
+   both colour schemes and both text directions — the gradient is vertical
+   on purpose, so RTL pages get the same treatment as LTR ones. On narrow
+   screens the video element is never played (see the inline script) and
+   only the poster's CSS background shows. */
+.hero {
+  padding: clamp(3.25rem, 7vw, 5.5rem) 0 clamp(3.25rem, 6vw, 5rem);
+  position: relative; isolation: isolate; overflow: hidden;
+  color: #fff; text-align: start;
 }
-.hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.5rem); max-width: 18ch; }
-.hero p.lede { font-size: clamp(1.05rem, 2.2vw, 1.22rem); max-width: 44ch; }
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: #101623 url("/videos/hero-bg.webp") center / cover no-repeat;
+}
+.hero-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-bg-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,13,26,.74), rgba(8,13,26,.56) 52%, rgba(8,13,26,.82));
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 5.6vw, 3.5rem); max-width: 18ch; margin-inline: 0;
+  color: #fff; text-shadow: 0 2px 28px rgba(2,6,16,.45);
+}
+.hero p.lede {
+  font-size: clamp(1.05rem, 2.2vw, 1.22rem); max-width: 44ch; margin-inline: 0;
+  color: rgba(255,255,255,.88);
+}
+.hero .cta { justify-content: flex-start; }
+.hero .note { color: rgba(255,255,255,.78); }
+.hero .btn-secondary {
+  background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.5); color: #fff;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.hero .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,.22); }
+/* Two-class selector so this beats the later .demo-phone width. */
+.hero-phone.demo-phone { width: min(100%, 18.5rem); justify-self: center; }
+@media (max-width: 54rem) {
+  .hero-inner { grid-template-columns: 1fr; gap: 2.75rem; }
+  .hero-copy { text-align: center; }
+  .hero h1, .hero p.lede { margin-inline: auto; }
+  .hero .cta { justify-content: center; }
+  .hero-phone.demo-phone { width: min(72vw, 17rem); }
+}
 
-.hero h1, .hero p.lede, .hero .cta, .hero .note {
+.hero h1, .hero p.lede, .hero .cta, .hero .note, .hero-phone {
   animation: rise .7s cubic-bezier(.2,.7,.3,1) both;
 }
 .hero p.lede { animation-delay: .07s; }
 .hero .cta   { animation-delay: .14s; }
 .hero .note  { animation-delay: .21s; }
+.hero-phone  { animation-delay: .28s; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* Buttons ----------------------------------------------------------------- */
@@ -232,32 +264,10 @@ header.site {
 /* Both stores on the invite page, in whichever order the device prefers. */
 .store-links { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
 
-/* Device showcase ---------------------------------------------------------
-   Three CSS-drawn phones. The flanking two are pushed back and down so the lead
-   screen reads first; on narrow screens they'd be unreadable at that scale, so
-   they're dropped rather than shrunk. */
-.showcase {
-  display: flex; align-items: center; justify-content: center;
-  gap: clamp(.75rem, 3vw, 2rem);
-  padding: 1rem 0 var(--step);
-  perspective: 1600px;
-}
-.phone {
-  margin: 0; flex: 0 0 auto;
-  border-radius: 2rem; padding: .42rem;
-  background: linear-gradient(160deg, #3a3f47, #16181c 60%);
-  box-shadow: var(--shadow-lg);
-  transition: transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s ease;
-}
-.phone img { display: block; width: 100%; height: auto; border-radius: 1.6rem; }
-.phone-lead { width: clamp(13rem, 25vw, 16.5rem); z-index: 2; }
-.phone-side {
-  width: clamp(10rem, 19vw, 13rem);
-  opacity: .82; transform: translateY(1.75rem) scale(.97);
-}
-.showcase:hover .phone-lead { transform: translateY(-6px); }
-.showcase:hover .phone-side { opacity: .95; }
-@media (max-width: 46rem) { .phone-side { display: none; } .phone-lead { width: min(17rem, 68vw); } }
+/* The screenshot showcase that used to sit under the hero is gone: the hero
+   phone now plays the map clip, and the #demo section carries the other two
+   clips with captions. The screenshot files themselves stay — the press kit
+   links them. */
 
 /* Pillars & cards --------------------------------------------------------- */
 .pillars { padding-block: 0 var(--step); gap: 1.15rem; }
@@ -327,7 +337,7 @@ section h2::after {
 .js-reveal .reveal.in-view { opacity: 1; transform: none; }
 
 /* Video demo --------------------------------------------------------------
-   Three CSS-framed phones, same shell as the hero showcase. Each screen is a
+   Three CSS-framed phones, same shell as the hero phone. Each screen is a
    muted looping clip with a WebP poster; the clip only loads once scrolled
    into view (preload="none"), and the corner button — hidden until the inline
    script adds .js-demo — pauses and resumes it. */
@@ -373,12 +383,11 @@ a:focus-visible, .btn:focus-visible, summary:focus-visible, .demo-toggle:focus-v
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero h1, .hero p.lede, .hero .cta, .hero .note { animation: none; }
+  .hero h1, .hero p.lede, .hero .cta, .hero .note, .hero-phone { animation: none; }
   .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .pillar, .plan, .phone, .pillar .icon, .demo-toggle { transition: none; }
+  .btn, .pillar, .plan, .pillar .icon, .demo-toggle { transition: none; }
   .demo-toggle:hover { transform: none; }
   .btn:hover, .pillar:hover, .plan:hover { transform: none; }
-  .showcase:hover .phone-lead { transform: none; }
 }
 
 /* Comparison table. Capability claims only — every row is something a reader can

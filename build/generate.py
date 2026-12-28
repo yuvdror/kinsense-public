@@ -425,33 +425,46 @@ def render(loc: dict) -> str:
   </div>
 </header>
 
-<div class="wrap">
-  <div class="hero">
-    <h1>{e(loc["hero_h1"])}</h1>
-    <p class="lede">{e(loc["hero_lede"])}</p>
-    <div class="cta">
-      <!-- Two store buttons, both primary: favouring one platform is exactly the bug
-           this replaced. The visible labels are the store names, which are brand names
-           and are not translated — same rule as the compare table's column heads. The
-           translated call to action survives as the accessible name, so a screen reader
-           still hears "Get TribeSentry", not a bare "App Store". -->
-      <a class="btn btn-primary" href="{APP_STORE_URL}" aria-label="{e(loc["cta1"])} — App Store">App Store</a>
-      <a class="btn btn-primary" href="{PLAY_URL}" aria-label="{e(loc["cta1"])} — Google Play">Google Play</a>
-      <a class="btn btn-secondary" href="#privacy">{e(loc["cta2"])}</a>
+<!-- Hero: full-width video background (a blurred, darkened loop derived
+     from the map clip — see README) under a two-column layout: the pitch and
+     store buttons beside a playing phone. The background is decorative
+     (aria-hidden, no controls); like the demo clips it never autoplays under
+     prefers-reduced-motion or Save-Data, and on narrow screens only its
+     poster is fetched. The phone reuses the #demo machinery (.demo-phone /
+     data-demo), so the same script and pause button drive it. -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <video class="hero-bg-video" poster="{asset("videos/hero-bg.webp")}" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1" data-hero-bg>
+      <source src="{asset("videos/hero-bg.mp4")}" type="video/mp4">
+    </video>
+    <div class="hero-bg-shade"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>{e(loc["hero_h1"])}</h1>
+      <p class="lede">{e(loc["hero_lede"])}</p>
+      <div class="cta">
+        <!-- Two store buttons, both primary: favouring one platform is exactly the bug
+             this replaced. The visible labels are the store names, which are brand names
+             and are not translated — same rule as the compare table's column heads. The
+             translated call to action survives as the accessible name, so a screen reader
+             still hears "Get TribeSentry", not a bare "App Store". -->
+        <a class="btn btn-primary" href="{APP_STORE_URL}" aria-label="{e(loc["cta1"])} — App Store">App Store</a>
+        <a class="btn btn-primary" href="{PLAY_URL}" aria-label="{e(loc["cta1"])} — Google Play">Google Play</a>
+        <a class="btn btn-secondary" href="#privacy">{e(loc["cta2"])}</a>
+      </div>
+      <p class="note">{e(loc["note"])}</p>
     </div>
-    <p class="note">{e(loc["note"])}</p>
+    <div class="hero-phone demo-phone">
+      <video class="demo-video" poster="{asset("videos/map.webp")}" width="720" height="1560" muted loop playsinline preload="none" fetchpriority="high" aria-label="{e(DEMO[code]["videos"][2][0])}" data-demo>
+        <source src="{asset("videos/map.mp4")}" type="video/mp4">
+      </video>
+      <button class="demo-toggle" type="button" aria-label="{e(DEMO[code]["play"])}" data-play="{e(DEMO[code]["play"])}" data-pause="{e(DEMO[code]["pause"])}"><span aria-hidden="true">▶</span></button>
+    </div>
   </div>
+</section>
 
-  <!-- Real App Store screenshots in CSS-drawn device frames. Shipped at 2x of
-       their display width as WebP (~40 KB each, against 1.6 MB for the source
-       PNGs), and the two flanking phones are aria-hidden because all three show
-       the same product — one accessible name is enough. -->
-  <div class="showcase reveal" role="img" aria-label="{e(loc["shots_label"])}">
-    <figure class="phone phone-side"><img src="{asset("shots/trail.webp")}" width="520" height="1130" alt="" aria-hidden="true" loading="lazy" decoding="async"></figure>
-    <figure class="phone phone-lead"><img src="{asset("shots/live-map.webp")}" width="520" height="1130" alt="" loading="eager" decoding="async" fetchpriority="high"></figure>
-    <figure class="phone phone-side"><img src="{asset("shots/territories.webp")}" width="520" height="1130" alt="" aria-hidden="true" loading="lazy" decoding="async"></figure>
-  </div>
-
+<div class="wrap">
   <div class="pillars reveal">
 {pillars}
   </div>
@@ -590,6 +603,27 @@ def render(loc: dict) -> str:
     }}, {{ threshold: 0.4 }});
     io.observe(phone);
   }});
+
+  // Hero background loop. Decorative, so no button: it simply never starts
+  // under reduced-motion / Save-Data (conserve) or on narrow screens, where
+  // the poster's CSS background carries the section instead. Pauses once the
+  // hero scrolls away.
+  var bg = document.querySelector('video[data-hero-bg]');
+  if (bg && !conserve && window.matchMedia && window.matchMedia('(min-width: 46rem)').matches) {{
+    function bgPlay() {{ bg.muted = true; var p = bg.play(); if (p && p.catch) p.catch(function () {{}}); }}
+    var heroEl = bg.closest ? bg.closest('.hero') : null;
+    if (heroEl && 'IntersectionObserver' in window) {{
+      var bgIO = new IntersectionObserver(function (entries) {{
+        entries.forEach(function (entry) {{
+          if (entry.isIntersecting) bgPlay();
+          else if (!bg.paused) bg.pause();
+        }});
+      }}, {{ threshold: 0.05 }});
+      bgIO.observe(heroEl);
+    }} else {{
+      bgPlay();
+    }}
+  }}
 }})();
 </script>
 
