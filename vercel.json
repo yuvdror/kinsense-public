@@ -52,6 +52,10 @@
       "destination": "/press.html"
     },
     {
+      "source": "/demo",
+      "destination": "/demo.html"
+    },
+    {
       "source": "/delete-account",
       "destination": "/delete-account.html"
     },

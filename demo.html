@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TribeSentry demo — see it in action, no sign-up needed</title>
+<meta name="description" content="Watch TribeSentry work: everyone on one map, alerts that explain themselves, and ringing a lost phone. Three short silent clips from the real app, no account needed.">
+<link rel="canonical" href="https://tribesentry.cloud/demo">
+<meta property="og:site_name" content="TribeSentry">
+<meta property="og:title" content="TribeSentry demo — see it in action">
+<meta property="og:description" content="Everyone on one map, alerts that explain themselves, and ringing a lost phone. Three short silent clips from the real app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tribesentry.cloud/demo">
+<meta property="og:image" content="https://tribesentry.cloud/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TribeSentry — private family locator with offline SOS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TribeSentry demo — see it in action">
+<meta name="twitter:description" content="Everyone on one map, alerts that explain themselves, and ringing a lost phone. Three short silent clips from the real app.">
+<meta name="theme-color" content="#235feb">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/analytics.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TribeSentry demo","description":"Watch TribeSentry work: everyone on one map, alerts that explain themselves, and ringing a lost phone. Three short silent clips from the real app, no account needed.","url":"https://tribesentry.cloud/demo","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"TribeSentry","url":"https://tribesentry.cloud/"},"publisher":{"@type":"Organization","name":"TribeSentry","url":"https://tribesentry.cloud/","email":"info@tribesentry.cloud"}}</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/">Tribe<span>Sentry</span></a>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <h1>See TribeSentry in action</h1>
+  <p class="lede-sm">Three short silent clips from the real app — everything you need to know is written on screen. No account needed to look around; use the arrows (or ← →) to step through.</p>
+
+  <div class="demo-stage" id="demo-stage">
+    <div class="demo-step" data-demo-step>
+      <div class="demo-phone">
+        <video class="demo-video" poster="/videos/map.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="Everyone on one map" data-demo>
+          <source src="/videos/map.mp4" type="video/mp4">
+        </video>
+        <button class="demo-toggle" type="button" aria-label="Play video" data-play="Play video" data-pause="Pause video"><span aria-hidden="true">▶</span></button>
+      </div>
+      <h3>Everyone on one map</h3>
+      <p>Live location for your whole tribe, and the path they actually took.</p>
+    </div>
+
+    <div class="demo-step" data-demo-step hidden>
+      <div class="demo-phone">
+        <video class="demo-video" poster="/videos/alerts.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="Alerts that explain themselves" data-demo>
+          <source src="/videos/alerts.mp4" type="video/mp4">
+        </video>
+        <button class="demo-toggle" type="button" aria-label="Play video" data-play="Play video" data-pause="Pause video"><span aria-hidden="true">▶</span></button>
+      </div>
+      <h3>Alerts that explain themselves</h3>
+      <p>A late arrival, a phone that&rsquo;s gone quiet, and who&rsquo;s walking or driving — all on one satellite map.</p>
+    </div>
+
+    <div class="demo-step" data-demo-step hidden>
+      <div class="demo-phone">
+        <video class="demo-video" poster="/videos/ring.webp" width="720" height="1560" muted loop playsinline preload="none" aria-label="Ring a family member's phone" data-demo>
+          <source src="/videos/ring.mp4" type="video/mp4">
+        </video>
+        <button class="demo-toggle" type="button" aria-label="Play video" data-play="Play video" data-pause="Pause video"><span aria-hidden="true">▶</span></button>
+      </div>
+      <h3>Ring a family member&rsquo;s phone</h3>
+      <p>If they&rsquo;ve misplaced it, they get a notification and the phone rings — screen off, still ringing.</p>
+    </div>
+
+    <div class="demo-nav">
+      <button class="btn btn-secondary" id="demo-prev" type="button">Back</button>
+      <div class="demo-dots" role="group" aria-label="Demo steps">
+        <button class="demo-dot" type="button" data-goto="0" aria-label="Everyone on one map" aria-current="true"></button>
+        <button class="demo-dot" type="button" data-goto="1" aria-label="Alerts that explain themselves"></button>
+        <button class="demo-dot" type="button" data-goto="2" aria-label="Ring a family member's phone"></button>
+      </div>
+      <button class="btn btn-primary" id="demo-next" type="button">Next</button>
+    </div>
+    <p class="demo-count"><span id="demo-pos">1</span> of 3</p>
+  </div>
+
+  <p class="lede-sm">That&rsquo;s the everyday loop: see everyone, get told when something&rsquo;s off, and find a lost phone — with maps that keep working offline and SOS that falls back to a text when there&rsquo;s no data. Everything is free by default: 5 places per group and 1 day of location history, and we never sell location data.</p>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="https://apps.apple.com/app/id6798410492">Get it for iPhone</a>
+    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=cloud.tribesentry.app">Get it for Android</a>
+    <a class="btn btn-secondary" href="/privacy">How we treat your data</a>
+  </div>
+  <p class="note">iPhone &amp; Android &middot; 11 languages &middot; SOS and crash detection are free</p>
+
+  <p class="disclaimer">Crash detection is based on phone sensors. It can miss a real crash and it can raise a false alarm; it is not a substitute for emergency services. Continued use of GPS running in the background can decrease battery life.</p>
+
+  <h2>More from TribeSentry</h2>
+  <ul>
+    <li><a href="/offline-family-locator">A family locator that keeps working when the signal doesn't</a></li>
+    <li><a href="/private-family-locator">A private family locator that never sells your location</a></li>
+    <li><a href="/free-family-location-sharing">What is free, and what the limits are</a></li>
+    <li><a href="/life360-alternative">How TribeSentry compares with Life360</a></li>
+    <li><a href="/press">Press kit</a> and <a href="/partners">partner with TribeSentry</a></li>
+  </ul>
+
+  <p class="doc-back"><a href="/">&larr; Back to TribeSentry</a></p>
+</div>
+
+<script>
+// Interactive demo stepper. One phone at a time; the active clip plays
+// muted and loops (unless reduced-motion / Save-Data, where the poster
+// shows and the corner button starts it). Arrows and dots move between
+// steps; keyboard ←/→ work too. Hidden steps cost nothing — their clips
+// are preload="none" until first shown.
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('[data-demo-step]'));
+  if (!steps.length) return;
+  document.documentElement.classList.add('js-demo');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var conserve = reduce || Boolean(conn && conn.saveData);
+  var prev = document.getElementById('demo-prev');
+  var next = document.getElementById('demo-next');
+  var pos = document.getElementById('demo-pos');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.demo-dot'));
+  var idx = 0;
+
+  function paint(btn, playing) {
+    btn.firstChild.textContent = playing ? '❚❚' : '▶';
+    btn.setAttribute('aria-label', playing ? btn.getAttribute('data-pause') : btn.getAttribute('data-play'));
+  }
+  function play(v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  steps.forEach(function (step) {
+    var v = step.querySelector('video[data-demo]');
+    var btn = step.querySelector('.demo-toggle');
+    if (!v || !btn) return;
+    btn.addEventListener('click', function () { if (v.paused) play(v); else v.pause(); });
+    v.addEventListener('play', function () { paint(btn, true); });
+    v.addEventListener('pause', function () { paint(btn, false); });
+  });
+
+  function show(i) {
+    idx = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach(function (step, j) {
+      var on = j === idx;
+      step.hidden = !on;
+      var v = step.querySelector('video[data-demo]');
+      if (!v) return;
+      if (on && !conserve) play(v);
+      else if (!on && !v.paused) v.pause();
+    });
+    dots.forEach(function (d, j) {
+      if (j === idx) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+    if (prev) prev.disabled = idx === 0;
+    if (next) next.disabled = idx === steps.length - 1;
+    if (pos) pos.textContent = String(idx + 1);
+  }
+
+  if (prev) prev.addEventListener('click', function () { show(idx - 1); });
+  if (next) next.addEventListener('click', function () { show(idx + 1); });
+  dots.forEach(function (d, j) { d.addEventListener('click', function () { show(j); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') show(idx + 1);
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+  });
+  show(0);
+})();
+</script>
+
+</body>
+</html>

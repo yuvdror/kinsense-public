@@ -1,0 +1,6 @@
+[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=24,format=yuv420p[v0];
+[1:v]split=2[m1bg][m1fg];[m1bg]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,gblur=sigma=18,eq=brightness=-0.12[m1b];[m1fg]scale=-2:720[m1f];[m1b][m1f]overlay=(W-w)/2:0,fps=24,format=yuv420p[v1];
+[2:v]split=2[a1bg][a1fg];[a1bg]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,gblur=sigma=18,eq=brightness=-0.12[a1b];[a1fg]scale=-2:720[a1f];[a1b][a1f]overlay=(W-w)/2:0,fps=24,format=yuv420p[v2];
+[3:v]split=2[r1bg][r1fg];[r1bg]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,gblur=sigma=18,eq=brightness=-0.12[r1b];[r1fg]scale=-2:720[r1f];[r1b][r1f]overlay=(W-w)/2:0,fps=24,format=yuv420p[v3];
+[4:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=24,format=yuv420p[v4];
+[v0][v1][v2][v3][v4]concat=n=5:v=1:a=0[vout]

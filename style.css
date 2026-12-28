@@ -376,6 +376,28 @@ section h2::after {
   .demo-phone { width: min(100%, 15rem); }
 }
 
+/* Interactive demo page (/demo): a stepper over the same demo phones. One
+   step visible at a time (the inline script toggles `hidden`); the nav is
+   Back / dots / Next under the phone. */
+.demo-stage {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.25rem; padding-block: 1rem 1.5rem;
+}
+.demo-stage .demo-phone { width: min(100%, 17rem); }
+.demo-step { text-align: center; max-width: 32rem; }
+.demo-step h3 { font-size: 1.15rem; margin: 1.1rem 0 .4rem; }
+.demo-step p { margin: 0; color: var(--muted); }
+.demo-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+.demo-dots { display: flex; align-items: center; gap: .5rem; }
+.demo-dot {
+  width: .65rem; height: .65rem; padding: 0;
+  border-radius: 999px; border: 0; background: var(--border); cursor: pointer;
+}
+.demo-dot[aria-current="true"] { background: var(--brand-2); }
+.demo-dot:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 3px; }
+.demo-count { margin: 0; color: var(--muted); font-size: .9rem; }
+.btn:disabled { opacity: .45; }
+
 /* The gradient button drops the UA outline's contrast, so state it. */
 a:focus-visible, .btn:focus-visible, summary:focus-visible, .demo-toggle:focus-visible {
   outline: 2px solid var(--brand-2); outline-offset: 3px; border-radius: 6px;

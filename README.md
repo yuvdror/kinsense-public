@@ -13,10 +13,11 @@ GitHub Pages).
 | [`free-family-location-sharing.html`](free-family-location-sharing.html) | Search-intent guide: what free means — `/free-family-location-sharing` |
 | [`partners.html`](partners.html) | Outreach page for potential partners — `/partners` |
 | [`press.html`](press.html) | Press kit and media contact — `/press` |
+| [`demo.html`](demo.html) | Interactive no-sign-up walkthrough: stepper over the three demo clips — `/demo` |
 | [`press-kit/`](press-kit) | Plain-text fact sheet and zip of brand assets/screenshots/clips |
 | [`llms.txt`](llms.txt) | Concise product summary and key links for AI crawlers |
 | [`style.css`](style.css) | Shared stylesheet for the marketing pages |
-| [`videos/`](videos) | Silent demo clips, WebP posters, and the hero background loop |
+| [`videos/`](videos) | Silent demo clips, WebP posters, the hero background loop, and the 16:9 launch video (`demo.mp4`) |
 | [`analytics.js`](analytics.js) | First-party, cookieless pageview and store-click tracker |
 | [`api/track.mjs`](api/track.mjs) | Serverless collector that writes `web_events` to Supabase |
 | [`api/r.mjs`](api/r.mjs) | Serverless affiliate landing redirector |
@@ -84,6 +85,7 @@ CSS-framed phones playing short muted loops from the app's own store previews.
 | `videos/ring.mp4` / `.webp` | Rendered by `build/make-ring-clip.py` | Lock screen ringing from "Where is this phone?", then Stop ringing |
 | `videos/map.mp4` / `.webp` | App Store preview `store/homeward-preview.mp4` | Everyone on one map, and the path they took |
 | `videos/hero-bg.mp4` / `.webp` | Derived from `videos/map.mp4` (16:9 centre crop, blurred) | Looping background behind the hero; poster is also its CSS fallback |
+| `videos/demo.mp4` / `.webp` | Composite of `og.png` cards + the three clips (`build/demo-filters.txt`) | 30-second 16:9 launch video: upload to YouTube (unlisted) for Product Hunt's video field, or link directly; also in the press-kit zip |
 
 The hero is a full-width section: the pitch and store buttons sit beside a
 phone playing the `map` clip (same `.demo-phone` machinery as `#demo`), over
@@ -143,6 +145,16 @@ ffmpeg -ss 2.5 -i videos/map.mp4 -t 7.3 \
   -an -c:v libx264 -preset slow -crf 38 -profile:v high -pix_fmt yuv420p \
   -movflags +faststart videos/hero-bg.mp4
 ffmpeg -ss 2.5 -i videos/hero-bg.mp4 -frames:v 1 -c:v libwebp -quality 62 videos/hero-bg.webp
+# launch video: og.png card, map (2.5-9.8 s), alerts (2.5-12.5 s), ring (0.5-8.5 s), og.png card
+ffmpeg -loop 1 -framerate 24 -t 3 -i og.png \
+  -ss 2.5 -t 7.3 -i videos/map.mp4 \
+  -ss 2.5 -t 10 -i videos/alerts.mp4 \
+  -ss 0.5 -t 8 -i videos/ring.mp4 \
+  -loop 1 -framerate 24 -t 3.5 -i og.png \
+  -filter_complex_script build/demo-filters.txt -map '[vout]' \
+  -an -c:v libx264 -preset slow -crf 30 -profile:v high -pix_fmt yuv420p -r 24 \
+  -movflags +faststart videos/demo.mp4
+ffmpeg -ss 8 -i videos/demo.mp4 -frames:v 1 -c:v libwebp -quality 70 videos/demo.webp
 ```
 
 Behaviour, handled by the inline script at the bottom of each generated page:

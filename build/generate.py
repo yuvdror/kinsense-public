@@ -157,9 +157,10 @@ LANDING_OFFLINE = "offline-family-locator"
 LANDING_PRIVATE = "private-family-locator"
 LANDING_PARTNERS = "partners"
 LANDING_PRESS = "press"
+LANDING_DEMO = "demo"
 LANDING_PAGES = [
     LANDING_LIFE360, LANDING_FREE, LANDING_OFFLINE, LANDING_PRIVATE,
-    LANDING_PARTNERS, LANDING_PRESS,
+    LANDING_PARTNERS, LANDING_PRESS, LANDING_DEMO,
 ]
 
 
@@ -168,6 +169,7 @@ def english_resources() -> str:
     They are English-only (like the pages themselves), so putting English labels in
     the other ten locales' footers would be worse than leaving them out."""
     return f'''    <div class="links">
+      <a href="/{LANDING_DEMO}">Live demo</a>
       <a href="/{LANDING_OFFLINE}">Offline family locator</a>
       <a href="/{LANDING_PRIVATE}">Private family locator</a>
       <a href="/{LANDING_LIFE360}">Life360 alternative</a>
