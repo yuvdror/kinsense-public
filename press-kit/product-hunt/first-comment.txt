@@ -1,0 +1,27 @@
+Hi Product Hunt — I'm Yuval. I designed and built TribeSentry solo (iPhone + Android apps, Supabase backend) because I couldn't find a family locator I'd trust with my own family's movements.
+
+Why I built it
+
+Most family trackers are built to watch someone — and their business models have shown it. A tracker the tracked person resents gets switched off, left at a friend's house, or fed a spare phone. So TribeSentry is built to agree instead:
+
+• Everyone chooses to share, and can pause anytime. Your family is told sharing is off — never shown a fake live pin.
+• You can see exactly who opened your location and when. The watching goes both ways.
+• We never sell location data — not aggregated, not anonymized, to anyone. History is deleted automatically after 7 days, and you can delete your account from inside the app.
+
+What it does
+
+Live location for your whole tribe on one map, with route playback. Arrival and leave alerts for up to 5 places. Late-arrival and "phone went quiet" nudges learned from your routine. Battery and per-person speed alerts. Crash detection that alerts your tribe automatically (it's a phone-sensor heuristic, not a substitute for emergency services).
+
+The part I'm proudest of: offline maps you download ahead of time, and SOS that falls back to a plain text message carrying your coordinates when there's no data signal at all — because a text gets through where the internet can't.
+
+Who it's for
+
+Parents of school-age kids first, then privacy-conscious families and small closed groups — hikes, road trips, festival crews.
+
+What I'd love to hear
+
+Parents: what would make a locator something your teenager won't try to defeat? And what's TribeSentry missing?
+
+It's free by default (5 places per group, 1 day of location history) on iPhone and Android, in 11 languages: tribesentry.cloud. There's a no-signup video walkthrough at tribesentry.cloud/demo.
+
+Thanks for looking — I'll be here answering questions all day.

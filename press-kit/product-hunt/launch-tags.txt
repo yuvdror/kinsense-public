@@ -1,0 +1,12 @@
+Product Hunt launch tags (pick up to 3 — use these)
+
+1. Privacy — the differentiator; Product Hunt's audience actively seeks privacy-first alternatives.
+2. Parenting — the primary audience (parents of school-age children).
+3. Family — broader family-tools browsers; confirmed topic alongside Parenting.
+
+Verified topics on producthunt.com/topics/: parenting, family, kids-parenting, android.
+If the picker doesn't offer one of the three above, fall back in this order:
+Android, then Kids & Parenting.
+
+Do not use: any tag implying a paid/trial product — TribeSentry is free with no
+purchasable tier today. Pricing field in the editor: Free.
