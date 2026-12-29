@@ -14,6 +14,7 @@ GitHub Pages).
 | [`partners.html`](partners.html) | Outreach page for potential partners — `/partners` |
 | [`press.html`](press.html) | Press kit and media contact — `/press` |
 | [`demo.html`](demo.html) | Interactive no-sign-up walkthrough: stepper over the three demo clips — `/demo` |
+| [`eta.html`](eta.html) | Public ETA viewer for share links — `/eta/<token>`, noindex, polls `/api/eta` |
 | [`press-kit/`](press-kit) | Plain-text fact sheet and zip of brand assets/screenshots/clips |
 | [`llms.txt`](llms.txt) | Concise product summary and key links for AI crawlers |
 | [`style.css`](style.css) | Shared stylesheet for the marketing pages |
@@ -21,6 +22,7 @@ GitHub Pages).
 | [`analytics.js`](analytics.js) | First-party, cookieless pageview and store-click tracker |
 | [`api/track.mjs`](api/track.mjs) | Serverless collector that writes `web_events` to Supabase |
 | [`api/r.mjs`](api/r.mjs) | Serverless affiliate landing redirector |
+| [`api/eta.mjs`](api/eta.mjs) | Serverless ETA resolver for `/eta/<token>` share links (hash-only lookup, minimal status JSON) |
 | [`privacy.html`](privacy.html) | Privacy policy — also served at `/privacy` |
 | [`auth-callback.html`](auth-callback.html) | Password-recovery / email-confirmation landing page |
 | `sitemap.xml`, `robots.txt` | **Generated** |

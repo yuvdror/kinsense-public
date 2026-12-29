@@ -56,6 +56,10 @@
       "destination": "/demo.html"
     },
     {
+      "source": "/eta/:token",
+      "destination": "/eta.html"
+    },
+    {
       "source": "/delete-account",
       "destination": "/delete-account.html"
     },

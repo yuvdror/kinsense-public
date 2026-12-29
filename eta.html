@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TribeSentry ETA</title>
+<meta name="description" content="Someone shared their arrival status with you via TribeSentry.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .eta-card { text-align: center; padding: 2rem 1rem; }
+  .eta-card .eta-name { font-size: 1.05rem; color: var(--muted); margin: 0 0 .5rem; }
+  .eta-card .eta-status { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 700; line-height: 1.2; margin: 0 0 .75rem; }
+  .eta-card .eta-meta { color: var(--muted); margin: 0; }
+  .eta-error { color: var(--muted); }
+</style>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/">Tribe<span>Sentry</span></a>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <div class="eta-card" id="eta-card">
+    <p class="eta-name" id="eta-name">Someone shared their arrival status with you</p>
+    <h1 class="eta-status" id="eta-status">Loading…</h1>
+    <p class="eta-meta" id="eta-meta"></p>
+  </div>
+
+  <p class="lede-sm">This is a live arrival view from the TribeSentry family locator. It updates every 30 seconds until the link expires. The person sharing can revoke it at any time.</p>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="https://apps.apple.com/app/id6798410492">Get it for iPhone</a>
+    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=cloud.tribesentry.app">Get it for Android</a>
+    <a class="btn btn-secondary" href="/">About TribeSentry</a>
+  </div>
+
+  <p class="doc-back"><a href="/">&larr; Back to TribeSentry</a></p>
+</div>
+
+<script>
+// ETA share viewer: token comes from /eta/<token> (vercel.json rewrite).
+// Polls /api/eta every 30s; a failed refresh keeps the last good reading.
+(function () {
+  var token = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '');
+  var nameEl = document.getElementById('eta-name');
+  var statusEl = document.getElementById('eta-status');
+  var metaEl = document.getElementById('eta-meta');
+  if (!token) { statusEl.textContent = 'This link has expired or was revoked.'; return; }
+
+  function fmtDistance(m) {
+    if (m == null) return '';
+    return m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1) + ' km';
+  }
+  function fmtTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    return d.toLocaleString(undefined, { hour: 'numeric', minute: '2-digit' });
+  }
+  function render(d) {
+    nameEl.textContent = d.memberName + ' · TribeSentry ETA';
+    var place = d.placeName || 'their place';
+    switch (d.status) {
+      case 'at_place': statusEl.textContent = 'At ' + place; break;
+      case 'en_route':
+        statusEl.textContent = fmtDistance(d.distanceMeters) + ' away' +
+          (d.etaMinutes ? ' · about ' + d.etaMinutes + ' min' : '');
+        break;
+      case 'away': statusEl.textContent = fmtDistance(d.distanceMeters) + ' from ' + place; break;
+      case 'moving': statusEl.textContent = 'On the move' + (d.speedKmh ? ' · ' + d.speedKmh + ' km/h' : ''); break;
+      case 'stopped': statusEl.textContent = 'Stopped'; break;
+      case 'not_sharing': statusEl.textContent = "Isn't sharing location right now"; break;
+      default: statusEl.textContent = 'No recent location'; break;
+    }
+    var bits = [];
+    if (d.updatedAt) bits.push('Updated ' + fmtTime(d.updatedAt));
+    bits.push('Link expires ' + fmtTime(d.expiresAt));
+    metaEl.textContent = bits.join(' · ');
+  }
+  function fail() {
+    statusEl.textContent = 'This link has expired or was revoked.';
+    statusEl.classList.add('eta-error');
+    metaEl.textContent = '';
+  }
+  function load() {
+    fetch('/api/eta?token=' + encodeURIComponent(token))
+      .then(function (r) {
+        if (r.status === 404) { fail(); throw new Error('gone'); }
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(render)
+      .catch(function (e) { if (e.message !== 'gone' && metaEl.textContent === '') fail(); });
+  }
+  load();
+  setInterval(load, 30000);
+})();
+</script>
+
+</body>
+</html>
