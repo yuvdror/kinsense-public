@@ -1,0 +1,43 @@
+TribeSentry — paste-ready copy for Uneed / MicroLaunch / Peerlist
+(AlternativeTo reuses the same fields; Product Hunt assets are in this folder.)
+
+Name:        TribeSentry
+Tagline:     Private family locator with SOS that works offline
+Website:     https://tribesentry.cloud
+Demo:        https://tribesentry.cloud/demo
+Logo file:   logo-240.png (this folder) — or the 1024px icon URL:
+             https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/40/73/a3/4073a3a4-cdd4-1578-374d-cb5969e730cd/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.jpg
+Gallery:     01-everyone-on-one-map.jpg, 02-places-alerts.jpg, 03-route-playback.jpg (this folder)
+Video file:  ../../videos/demo.mp4 (upload to YouTube unlisted if a field wants a link)
+
+Short description (one line):
+A consent-first family locator: live map, offline maps and SOS by text when there's no signal. Free, and never sells your location data.
+
+Long description:
+TribeSentry is the family locator your teenager will actually leave on. Most trackers are built to watch someone; TribeSentry is built to agree: everyone chooses to share, sees who opened their location and when, and can pause sharing at any time. No stealth mode. No hidden tracking. No selling your family's location data.
+
+- Live location for your whole tribe on one map, with route playback
+- Arrival and leave alerts for up to 5 places (free)
+- Offline maps you download ahead of time — the tunnel on the school run, the campsite, roaming off abroad
+- SOS that falls back to a text message carrying your coordinates when there's no data signal
+- Crash detection that alerts your tribe automatically (sensor-based; not a substitute for emergency services)
+- Late-arrival and "phone went quiet" nudges learned from your routine
+- Battery and per-person speed alerts, meeting point, dark mode
+- Location history is deleted automatically after 7 days; delete your account in-app, anytime
+
+Free by default: 5 places per group and 1 day of location history. iPhone and Android, 11 languages.
+
+Platforms:   iPhone (iOS), Android
+Pricing:     Free
+Category:    Personal Life / Family / Lifestyle (pick closest)
+Tags:        family locator, location sharing, gps, sos, privacy, offline maps, parenting
+App Store:   https://apps.apple.com/app/id6798410492
+Google Play: https://play.google.com/store/apps/details?id=cloud.tribesentry.app
+Contact:     info@tribesentry.cloud
+
+Per-site website link (so visits are attributable — change the slug per site):
+  Uneed:      https://tribesentry.cloud/?utm_source=uneed&utm_medium=listing&utm_campaign=launch
+  MicroLaunch:https://tribesentry.cloud/?utm_source=microlaunch&utm_medium=listing&utm_campaign=launch
+  Peerlist:   https://tribesentry.cloud/?utm_source=peerlist&utm_medium=listing&utm_campaign=launch
+
+Submit at: https://uneed.best/submit-a-tool · https://microlaunch.net/ · https://peerlist.io/launchpad

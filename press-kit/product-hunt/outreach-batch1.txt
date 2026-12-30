@@ -1,0 +1,112 @@
+Outreach wave 1 — ready to send (earned coverage only; no payment offered,
+no upvote/review asks). Send from info@tribesentry.cloud. Record replies here.
+
+======================================================================
+1) FOSI — Family Online Safety Institute  ·  https://www.fosi.org/contact
+Subject: A free, privacy-first family locator for Digital Parents
+
+Hi FOSI team,
+
+I built TribeSentry, a free family locator for iPhone and Android, designed
+around consent: everyone chooses to share, can see exactly who opened their
+location and when, and we never sell location data.
+
+I thought it could fit the parent resources FOSI shares (Digital Parents /
+Miles & Milestones stages). Two things make it different from the usual
+trackers:
+- Offline maps + SOS by text message when there's no data signal
+- History auto-deleted after 7 days; free by default (5 places, 1 day history)
+
+No strings attached — I'd love it if you'd test it yourselves first:
+https://tribesentry.cloud/?utm_source=fosi&utm_medium=partner&utm_campaign=outreach-wave1
+Demo (no sign-up): https://tribesentry.cloud/demo
+Press kit: https://tribesentry.cloud/press
+
+Happy to answer anything about how the consent model works in practice.
+— Yuval Dror, TribeSentry
+
+======================================================================
+2) Common Sense Media  ·  https://www.commonsensemedia.org/about-us/partner-with-us
+Subject: Partner idea — a consent-first family locator for parents
+
+Hi Common Sense Media team,
+
+I'm the maker of TribeSentry, a free family locator (iOS/Android) built around
+an agreement, not surveillance: teens see the same map parents see, everyone
+can pause sharing anytime, and every location view is logged and shown to the
+person viewed. We never sell location data — data selling is exactly what
+undermines trust in this category.
+
+If it's useful for your parent-facing resources or app coverage, I'd welcome a
+review on its merits:
+https://tribesentry.cloud/?utm_source=commonsensemedia&utm_medium=partner&utm_campaign=outreach-wave1
+Walkthrough (no sign-up): https://tribesentry.cloud/demo · Press kit: https://tribesentry.cloud/press
+
+Free by default (5 places/group, 1 day history), 11 languages.
+
+— Yuval Dror, TribeSentry
+
+======================================================================
+3) Digitalcourage (Germany)  ·  https://digitalcourage.de/kontakt
+Subject: Familien-Ortung ohne Datenverkauf — TribeSentry
+
+Hallo Digitalcourage-Team,
+
+ich habe TribeSentry gebaut, eine kostenlose Familien-Ortung für iPhone und
+Android nach einem einfachen Prinzip: Standortdaten werden nie verkauft —
+nicht aggregiert, nicht anonymisiert, an niemanden. Der Verlauf wird nach 7
+Tagen automatisch gelöscht, jede Einsicht in den eigenen Standort ist für die
+betroffene Person sichtbar, und Teilen lässt sich jederzeit pausieren.
+
+Was TribeSentry im Alltag unterscheidet:
+- Offline-Karten zum Herunterladen, SOS per SMS ohne Datenverbindung
+- Ankunfts- und Verspätungs-Warnungen, Crash-Erkennung inklusive
+- Kostenlos nutzbar (5 Orte pro Gruppe, 1 Tag Verlauf), 11 Sprachen
+
+Gerne teste ich selbst mit Ihnen: https://tribesentry.cloud/?utm_source=digitalcourage&utm_medium=partner&utm_campaign=outreach-wave1
+Demo ohne Anmeldung: https://tribesentry.cloud/demo · Presse: https://tribesentry.cloud/press
+
+Ich freue mich über jede ehrliche Rückmeldung — auch kritische.
+— Yuval Dror, TribeSentry
+
+======================================================================
+4) klicksafe (Germany/EU)  ·  https://klicksafe.eu/en/kontakt
+Subject: A privacy-respecting location tool for parents and schools
+
+Hi klicksafe team,
+
+TribeSentry is a free family locator (iOS/Android) built for the conversation
+klicksafe already leads: location sharing by agreement. Everyone in the tribe
+sees the same map, sees who checked on them and when, and can pause sharing
+anytime — the family is told sharing is off rather than shown a stale pin.
+We never sell location data, and history is deleted automatically after 7 days.
+
+For parents and educators weighing how much location sharing is healthy, it
+may be a useful, concrete example — including its limits (no emergency
+dispatch; crash detection is a sensor heuristic):
+https://tribesentry.cloud/?utm_source=klicksafe&utm_medium=partner&utm_campaign=outreach-wave1
+Demo: https://tribesentry.cloud/demo · Press kit: https://tribesentry.cloud/press
+
+— Yuval Dror, TribeSentry
+
+======================================================================
+5) Tactical Tech — Data Detox Kit  ·  datadetox@tacticaltech.org
+Subject: Pitch for the Alternative App Centre — a private family locator
+
+Hi Tactical Tech team,
+
+I maintain TribeSentry, a free family locator for iPhone and Android built
+specifically so families don't have to trade location data for safety: no data
+selling to anyone (not aggregated, not anonymised), 7-day automatic history
+deletion, a visible log of who viewed your location, and pause-anytime
+sharing.
+
+I noticed the Alternative App Centre's Maps section currently lists only
+OpenStreetMap and OsmAnd. TribeSentry could fill the "share location with
+family without surveillance" gap — and I'd be glad to co-create a short Data
+Detox-style guide on setting up family location sharing consent-first.
+
+Details: https://tribesentry.cloud/?utm_source=tacticaltech&utm_medium=partner&utm_campaign=outreach-wave1
+Press kit: https://tribesentry.cloud/press
+
+— Yuval Dror, TribeSentry
