@@ -1,6 +1,15 @@
 TribeSentry — paste-ready copy for Uneed / MicroLaunch / Peerlist
 (AlternativeTo reuses the same fields; Product Hunt assets are in this folder.)
 
+PRICING VERDICTS — checked 2026-12-30. FREE ONLY, do not pay:
+- Peerlist Launchpad: GO — free launch ($0) from a verified profile. Use free
+  workplace verification. Ignore paid upsells (Featured from $29/day).
+- Uneed: JOIN THE FREE QUEUE ONLY — free launch assigned automatically,
+  50+ days out (the queue is long; that is fine, it costs nothing). Do NOT buy
+  Fast-track (~$15-20), Skip-the-line ($39.99) or Pro ($99/yr).
+- MicroLaunch: SKIP — no free option exists (one-time from $39). Revisit only
+  if deliberately buying a dofollow backlink later.
+
 Name:        TribeSentry
 Tagline:     Private family locator with SOS that works offline
 Website:     https://tribesentry.cloud
@@ -37,7 +46,8 @@ Contact:     info@tribesentry.cloud
 
 Per-site website link (so visits are attributable — change the slug per site):
   Uneed:      https://tribesentry.cloud/?utm_source=uneed&utm_medium=listing&utm_campaign=launch
-  MicroLaunch:https://tribesentry.cloud/?utm_source=microlaunch&utm_medium=listing&utm_campaign=launch
+  MicroLaunch:https://tribesentry.cloud/?utm_source=microlaunch&utm_medium=listing&utm_campaign=launch (unused — paid only, skipped)
   Peerlist:   https://tribesentry.cloud/?utm_source=peerlist&utm_medium=listing&utm_campaign=launch
 
-Submit at: https://uneed.best/submit-a-tool · https://microlaunch.net/ · https://peerlist.io/launchpad
+Submit at (free routes only): https://www.uneed.best/submit-a-tool (free queue) · https://peerlist.io/launchpad (free launch)
+MicroLaunch (https://microlaunch.net/): SKIP — paid-only from $39 one-time, no free listing.
