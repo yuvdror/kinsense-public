@@ -74,7 +74,7 @@ Ich freue mich über jede ehrliche Rückmeldung — auch kritische.
 
 ======================================================================
 4) klicksafe (Germany/EU)  ·  https://www.klicksafe.de/kontakt
-   (form has no subject field; German version)
+   SENT 2026-12-31 via klicksafe.de contact form (German version; form has no subject field)
 Betreff: (kein Betreff-Feld — Nachricht beginnt mit "Hallo klicksafe-Team,")
 
 Hallo klicksafe-Team,
@@ -113,10 +113,17 @@ Subject: Pitch for the Alternative App Centre — a private family locator
 Hi Tactical Tech team,
 
 I maintain TribeSentry, a free family locator for iPhone and Android built
-specifically so families don't have to trade location data for safety: no data
-selling to anyone (not aggregated, not anonymised), 7-day automatic history
-deletion, a visible log of who viewed your location, and pause-anytime
-sharing.
+specifically so families don't have to trade location data for safety: no
+selling location data to anyone (not aggregated, not anonymised), 7-day
+automatic history deletion, a visible log of who viewed your location, and
+pause-anytime sharing.
+
+It also does something unusual for the category: automatic "didn't arrive" and
+"phone went quiet" alerts whose baselines are learned from arrival and
+departure times only — never from a stored location trail — so the 7-day
+deletion promise stays intact. Baselines are weekday- and season-aware and
+held in each person's local time, so daylight-saving changes and travel don't
+trigger false alarms.
 
 I noticed the Alternative App Centre's Maps section currently lists only
 OpenStreetMap and OsmAnd. TribeSentry could fill the "share location with
