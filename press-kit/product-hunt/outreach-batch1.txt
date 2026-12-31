@@ -73,23 +73,37 @@ Ich freue mich über jede ehrliche Rückmeldung — auch kritische.
 — Yuval Dror, TribeSentry
 
 ======================================================================
-4) klicksafe (Germany/EU)  ·  https://klicksafe.eu/en/kontakt
-Subject: A privacy-respecting location tool for parents and schools
+4) klicksafe (Germany/EU)  ·  https://www.klicksafe.de/kontakt
+   (form has no subject field; German version)
+Betreff: (kein Betreff-Feld — Nachricht beginnt mit "Hallo klicksafe-Team,")
 
-Hi klicksafe team,
+Hallo klicksafe-Team,
 
-TribeSentry is a free family locator (iOS/Android) built for the conversation
-klicksafe already leads: location sharing by agreement. Everyone in the tribe
-sees the same map, sees who checked on them and when, and can pause sharing
-anytime — the family is told sharing is off rather than shown a stale pin.
-We never sell location data, and history is deleted automatically after 7 days.
+ich habe TribeSentry gebaut, eine kostenlose Familien-Ortung für iPhone und
+Android — für genau die Frage, die klicksafe beschäftigt: Standort teilen nach
+Absprache. Alle in der Gruppe sehen dieselbe Karte, sehen, wer wann den
+Standort geöffnet hat, und können das Teilen jederzeit pausieren — die Familie
+wird informiert, statt einen veralteten Pin zu sehen. Standortdaten werden nie
+verkauft, der Verlauf wird nach 7 Tagen automatisch gelöscht.
 
-For parents and educators weighing how much location sharing is healthy, it
-may be a useful, concrete example — including its limits (no emergency
-dispatch; crash detection is a sensor heuristic):
+Was die App im Alltag unterscheidet:
+
+- Automatische Hinweise, wenn jemand nicht wie üblich angekommen ist oder das
+  Handy still bleibt. Die Muster werden aus Ankunfts- und Abfahrtszeiten
+  gelernt — nicht aus gespeicherten Ortsdaten, sodass die 7-Tage-Löschzusage
+  bleibt. Die Baselines sind wochentags- und saisonabhängig und in lokaler Zeit
+  geführt, damit Zeitumstellung und Reisen keine Fehlalarme auslösen.
+- Offline-Karten zum Herunterladen, SOS per SMS ohne Datenverbindung,
+  Crash-Erkennung — kostenlos für alle
+- Kostenlos nutzbar (5 Orte pro Gruppe, 1 Tag Verlauf), 11 Sprachen
+
+Für Eltern und pädagogische Fachkräfte, die abwägen, wie viel Standortteilung
+gesund ist, kann das ein konkretes Beispiel sein — inklusive seiner Grenzen
+(kein Notruf-Versand; Crash-Erkennung ist eine Sensor-Heuristik):
 https://tribesentry.cloud/?utm_source=klicksafe&utm_medium=partner&utm_campaign=outreach-wave1
-Demo: https://tribesentry.cloud/demo · Press kit: https://tribesentry.cloud/press
+Demo ohne Anmeldung: https://tribesentry.cloud/demo · Presse: https://tribesentry.cloud/press
 
+Über eine Rückmeldung freue ich mich — auch eine kritische.
 — Yuval Dror, TribeSentry
 
 ======================================================================
