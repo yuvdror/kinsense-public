@@ -9,7 +9,7 @@ GitHub Pages).
 | `de/`, `es/`, `fr/`, `pt/`, `ru/`, `hi/`, `ar/`, `he/`, `ja/`, `zh/` | The same page in 10 more languages — **generated** |
 | [`offline-family-locator.html`](offline-family-locator.html) | Search-intent guide: offline maps, SOS without data, limits — `/offline-family-locator` |
 | [`private-family-locator.html`](private-family-locator.html) | Search-intent guide: privacy and consent — `/private-family-locator` |
-| [`life360-alternative.html`](life360-alternative.html) | Search-intent comparison — `/life360-alternative` |
+| [`life360-alternative.html`](life360-alternative.html), `<code>/life360-alternative.html` | Search-intent Life360 comparison in all 11 languages — **generated** from `build/life360.py` |
 | [`free-family-location-sharing.html`](free-family-location-sharing.html) | Search-intent guide: what free means — `/free-family-location-sharing` |
 | [`partners.html`](partners.html) | Outreach page for potential partners — `/partners` |
 | [`press.html`](press.html) | Press kit and media contact — `/press` |
@@ -36,26 +36,31 @@ committed, so there is no build step or dependency on the hosting side.
 
 All 11 language pages are generated from one content file, because they have to stay in
 step and because `hreflang` only works if every page links to every other one. Both go
-stale immediately if maintained by hand.
+stale immediately if maintained by hand. The 11-locale Life360 comparison
+(`/life360-alternative` and `/<code>/life360-alternative`) is generated the same way
+from [`build/life360.py`](build/life360.py), including its own language cluster.
 
 ```bash
-python3 build/generate.py   # rewrite the pages from build/content.py
+python3 build/generate.py   # rewrite the pages from build/content.py + build/life360.py
 python3 build/check.py      # markup, links, hreflang reciprocity, sitemap
 ```
 
-**Edit [`build/content.py`](build/content.py), never the generated HTML** — it carries a
-"do not edit" banner and is overwritten on the next run.
+**Edit [`build/content.py`](build/content.py) and [`build/life360.py`](build/life360.py),
+never the generated HTML** — it carries a "do not edit" banner and is overwritten on the
+next run.
 
 `check.py` reads the rewrites out of `vercel.json` when it resolves links, so it fails if
 the routing config and the pages ever disagree. It also parses every JSON-LD block, so a
 broken structured-data snippet fails the check instead of silently disappearing. Run it
 before pushing.
 
-The hand-written English pages at the root are the five search-intent guides listed in
-the table above (`life360-alternative`, `free-family-location-sharing`,
-`offline-family-locator`, `private-family-locator`) plus `partners` and `press`. They
-cross-link to each other and to the press kit, and each carries `Article`/`FAQPage` or
-`WebPage` JSON-LD that mirrors the visible copy. Every generated locale page carries
+The hand-written English pages at the root are the three search-intent guides listed in
+the table above (`free-family-location-sharing`, `offline-family-locator`,
+`private-family-locator`) plus `partners` and `press`. They cross-link to each other,
+to the generated comparison page and to the press kit, and each carries
+`Article`/`FAQPage` or `WebPage` JSON-LD that mirrors the visible copy. The generated
+comparison page carries `Article` JSON-LD in every locale, plus an English `FAQPage`
+block matching its visible questions. Every generated locale page carries
 `Organization`, `WebSite` and `MobileApplication` JSON-LD, plus `twitter:title`,
 `twitter:description` and `theme-color`. The English home page footer gets a second row
 of links to the guides, press kit and partner page; other locales do not, since those

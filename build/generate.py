@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from content import CONTACT, DELETION, DEMO, LOCALES, SITE  # noqa: E402
+from life360 import LIFE360  # noqa: E402
 
 ROOT = pathlib.Path(__file__).parent.parent
 
@@ -158,10 +159,19 @@ LANDING_PRIVATE = "private-family-locator"
 LANDING_PARTNERS = "partners"
 LANDING_PRESS = "press"
 LANDING_DEMO = "demo"
+# life360-alternative is generated in every locale (see build/life360.py), so it is
+# not in this English-only list; sitemap() adds its hreflang cluster separately.
 LANDING_PAGES = [
-    LANDING_LIFE360, LANDING_FREE, LANDING_OFFLINE, LANDING_PRIVATE,
+    LANDING_FREE, LANDING_OFFLINE, LANDING_PRIVATE,
     LANDING_PARTNERS, LANDING_PRESS, LANDING_DEMO,
 ]
+
+# Sources linked from the comparison page's "The data." paragraph.
+MARKUP_URL = ("https://themarkup.org/privacy/2021/12/06/the-popular-family-safety-"
+              "app-life360-is-selling-precise-location-data-on-its-tens-of-millions-of-users")
+LIFE360_POLICY_URL = "https://www.life360.com/privacy-policy/"
+LIFE360_PUBLISHED = "2026-12-16"
+LIFE360_MODIFIED = "2027-01-01"
 
 
 def english_resources() -> str:
@@ -205,6 +215,16 @@ def rel(target: str) -> str:
     return "/" if target == "" else f"/{target}"
 
 
+def life360_path(code: str) -> str:
+    """The comparison page lives at the root in English and one level down in every
+    other locale, routed extensionless by vercel.json like the locale homepages."""
+    return f"/{LANDING_LIFE360}" if code == "" else f"/{code}/{LANDING_LIFE360}"
+
+
+def life360_url(code: str) -> str:
+    return f"{SITE}{life360_path(code)}"
+
+
 def asset(name: str) -> str:
     """Root-relative asset paths: the localised pages live one level down."""
     return f"/{name}"
@@ -234,12 +254,18 @@ OG_TERRITORY = {
 }
 
 
-def lang_menu(current: str, loc: dict) -> str:
-    items = "\n".join(
-        f'        <a href="{rel(other["code"])}" hreflang="{other["hreflang"]}"'
-        f'{" aria-current=\"true\"" if other["code"] == current else ""}>{e(other["name"])}</a>'
-        for other in LOCALES
-    )
+def lang_menu(current: str, loc: dict, href_for=rel) -> str:
+    """The language picker. `href_for` maps a locale code to the matching page in
+    that locale — homepages by default, or the comparison cluster on its own pages
+    so switching language does not throw the reader out of the article."""
+    links = []
+    for other in LOCALES:
+        current_attr = ' aria-current="true"' if other["code"] == current else ""
+        links.append(
+            f'        <a href="{href_for(other["code"])}" hreflang="{other["hreflang"]}"'
+            f'{current_attr}>{e(other["name"])}</a>'
+        )
+    items = "\n".join(links)
     label = next(l["name"] for l in LOCALES if l["code"] == current)
     return (
         f'      <details class="langs">\n'
@@ -249,14 +275,19 @@ def lang_menu(current: str, loc: dict) -> str:
     )
 
 
-def hreflangs(current: str) -> str:
+def hreflang_links(url_of) -> str:
     lines = [
-        f'<link rel="alternate" hreflang="{l["hreflang"]}" href="{url_for(l["code"])}">'
+        f'<link rel="alternate" hreflang="{l["hreflang"]}" href="{url_of(l["code"])}">'
         for l in LOCALES
     ]
-    lines.append(f'<link rel="alternate" hreflang="x-default" href="{url_for("")}">')
-    lines.append(f'<link rel="canonical" href="{url_for(current)}">')
+    lines.append(f'<link rel="alternate" hreflang="x-default" href="{url_of("")}">')
     return "\n".join(lines)
+
+
+def hreflangs(current: str) -> str:
+    links = hreflang_links(url_for)
+    canonical = f'<link rel="canonical" href="{url_for(current)}">'
+    return f"{links}\n{canonical}"
 
 
 def render_compare(loc: dict) -> str:
@@ -281,11 +312,11 @@ def render_compare(loc: dict) -> str:
         )
     rows = "\n".join(cells)
 
-    # Only English has a long-form comparison to link to — the landing pages are not
-    # translated — so every other locale ends on the note.
+    # The long-form comparison is generated in every locale, so each homepage
+    # links to its own language rather than sending readers to the English page.
     more = ""
     if loc.get("compare_more"):
-        anchor = linked(loc["compare_more"], f"/{LANDING_LIFE360}", loc["compare_more_link"])
+        anchor = linked(loc["compare_more"], life360_path(loc["code"]), loc["compare_more_link"])
         more = f'\n    <p class="sub">{anchor}</p>'
 
     return f'''<section id="compare" class="reveal">
@@ -724,6 +755,196 @@ def render_deletion(loc: dict) -> str:
 '''
 
 
+def render_life360(data: dict, home: dict) -> str:
+    """The long-form Life360 comparison, in every locale.
+
+    Plain prose in the .doc column like the deletion pages, with the comparison
+    table and store buttons the English hand-written version had. `data` is the
+    localised copy from build/life360.py; `home` is the same locale's homepage
+    entry in content.py, used for the language picker label, footer and disclaimer.
+    """
+    code = home["code"]
+    lang = home["lang"]
+
+    def inline(text: str) -> str:
+        # Escape first, then swap the two placeholders for anchors so the copy in
+        # life360.py stays a readable sentence. Labels are escaped separately.
+        out = e(text)
+        out = out.replace(
+            "{markup}",
+            f'<a href="{MARKUP_URL}" rel="nofollow noopener">{e(data["markup_label"])}</a>',
+        )
+        out = out.replace(
+            "{policy}",
+            f'<a href="{LIFE360_POLICY_URL}" rel="nofollow noopener">{e(data["policy_label"])}</a>',
+        )
+        return out
+
+    rows = "\n".join(
+        f'''        <tr>
+          <td>{e(label)}</td>
+          <td class="yes">{e(ours)}</td>
+          <td class="no">{e(theirs)}</td>
+        </tr>'''
+        for label, ours, theirs in data["rows"]
+    )
+    better = "\n".join(
+        f'    <li><strong>{e(lead)}</strong> {e(rest)}</li>'
+        for lead, rest in data["better"]
+    )
+    steps = "\n".join(f"    <li>{e(step)}</li>" for step in data["steps"])
+
+    more = ""
+    if data.get("more"):
+        links = "\n".join(
+            f'    <li><a href="{href}">{e(label)}</a></li>'
+            for href, label in data["more"]
+        )
+        more = f'''
+  <h2>{e(data["more_h2"])}</h2>
+  <ul>
+{links}
+  </ul>
+'''
+
+    faq_html = faq_schema = ""
+    if data.get("faq"):
+        qa = "\n".join(
+            f'  <h3>{e(question)}</h3>\n  <p>{e(answer)}</p>'
+            for question, answer in data["faq"]
+        )
+        faq_html = f'\n  <h2>{e(data["faq_h2"])}</h2>\n{qa}\n'
+        faq_schema = "\n" + jsonld({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": question,
+                    "acceptedAnswer": {"@type": "Answer", "text": answer},
+                }
+                for question, answer in data["faq"]
+            ],
+        })
+
+    article = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": data["h1"],
+        "description": data["og_desc"],
+        "inLanguage": lang,
+        "datePublished": LIFE360_PUBLISHED,
+        "dateModified": LIFE360_MODIFIED,
+        "mainEntityOfPage": life360_url(code),
+        "author": {"@type": "Organization", "name": "TribeSentry", "url": f"{SITE}/"},
+        "publisher": {
+            "@type": "Organization", "name": "TribeSentry", "url": f"{SITE}/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"},
+        },
+    }
+
+    return f'''<!doctype html>
+<html lang="{lang}" dir="{home["dir"]}">
+<head>
+{BANNER}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(data["title"])}</title>
+<meta name="description" content="{html.escape(data["desc"])}">
+{hreflang_links(life360_url)}
+<link rel="canonical" href="{life360_url(code)}">
+<meta property="og:site_name" content="TribeSentry">
+<meta property="og:title" content="{html.escape(data["og_title"])}">
+<meta property="og:description" content="{html.escape(data["og_desc"])}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{life360_url(code)}">
+<meta property="og:locale" content="{OG_TERRITORY[lang]}">
+{OG_IMAGE}
+<meta name="twitter:title" content="{html.escape(data["og_title"])}">
+<meta name="twitter:description" content="{html.escape(data["og_desc"])}">
+<meta name="theme-color" content="#235feb">
+{FAVICONS}
+<link rel="stylesheet" href="{asset("style.css")}">
+<script defer src="/analytics.js"></script>
+{jsonld(article)}{faq_schema}
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="{rel(code)}">Tribe<span>Sentry</span></a>
+    <nav>
+{lang_menu(code, home, life360_path)}
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <h1>{e(data["h1"])}</h1>
+  <p class="lede-sm">{e(data["lede"])}</p>
+
+  <h2>{e(data["why_h2"])}</h2>
+  <p><strong>{e(data["data_lead"])}</strong> {inline(data["data_body"])}</p>
+  <p><strong>{e(data["price_lead"])}</strong> {e(data["price_body"])}</p>
+  <p><strong>{e(data["teen_lead"])}</strong> {e(data["teen_body"])}</p>
+
+  <h2>{e(data["diff_h2"])}</h2>
+  <div class="compare-scroll">
+    <table class="compare">
+      <thead>
+        <tr><th>&nbsp;</th><th>TribeSentry</th><th>Life360</th></tr>
+      </thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>
+  </div>
+  <p>{e(data["history"])}</p>
+
+  <h2>{e(data["better_h2"])}</h2>
+  <p>{e(data["better_intro"])}</p>
+  <ul>
+{better}
+  </ul>
+  <p>{e(data["better_close"])}</p>
+
+  <h2>{e(data["cost_h2"])}</h2>
+  <p>{e(data["cost"])}</p>
+
+  <h2>{e(data["switch_h2"])}</h2>
+  <ol>
+{steps}
+  </ol>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="{APP_STORE_URL}">{e(data["ios"])}</a>
+    <a class="btn btn-primary" href="{PLAY_URL}">{e(data["android"])}</a>
+    <a class="btn btn-secondary" href="/privacy">{e(data["privacy"])}</a>
+  </div>
+  <p class="note">{e(data["note"])}</p>
+
+  <p class="compare-note">{e(data["compare_note"])}</p>
+{faq_html}{more}
+  <p class="doc-back"><a href="{rel(code)}">&larr; {e(data["back"])}</a></p>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/privacy">{e(home["footer_privacy"])}</a>
+      <a href="{deletion_path(code)}">{e(DELETION[code]["h1"])}</a>
+      <a href="mailto:{CONTACT}">{e(home["footer_contact"])}</a>
+    </div>
+    <div>&copy; TribeSentry — smart-apps</div>
+    <p class="disclaimer">{e(home["disclaimer"])}</p>
+  </div>
+</footer>
+
+</body>
+</html>
+'''
+
+
 def sitemap() -> str:
     """Every locale as one <url> carrying the full alternate set, which is what
     Search Console expects for a multilingual site."""
@@ -738,6 +959,20 @@ def sitemap() -> str:
     <loc>{url_for(loc["code"])}</loc>
 {alts}
       <xhtml:link rel="alternate" hreflang="x-default" href="{url_for("")}"/>
+  </url>'''
+        )
+    # The comparison page is also an eleven-locale cluster; each URL carries the
+    # full alternate set, same as the homepages above.
+    for loc in LOCALES:
+        alts = "\n".join(
+            f'      <xhtml:link rel="alternate" hreflang="{o["hreflang"]}" href="{life360_url(o["code"])}"/>'
+            for o in LOCALES
+        )
+        entries.append(
+            f'''  <url>
+    <loc>{life360_url(loc["code"])}</loc>
+{alts}
+      <xhtml:link rel="alternate" hreflang="x-default" href="{life360_url("")}"/>
   </url>'''
         )
     entries.append(f'  <url>\n    <loc>{SITE}/privacy</loc>\n  </url>')
@@ -792,6 +1027,14 @@ def main() -> int:
         doc = ROOT / name if loc["code"] == "" else ROOT / loc["code"] / name
         doc.write_text(render_deletion(loc), encoding="utf-8")
         written.append(doc.relative_to(ROOT))
+
+        # The Life360 comparison, same layout rule: root for English, one
+        # directory down for every other locale.
+        page = ROOT / f"{LANDING_LIFE360}.html" if loc["code"] == "" else (
+            ROOT / loc["code"] / f"{LANDING_LIFE360}.html"
+        )
+        page.write_text(render_life360(LIFE360[loc["code"] or "en"], loc), encoding="utf-8")
+        written.append(page.relative_to(ROOT))
 
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots(), encoding="utf-8")

@@ -32,6 +32,10 @@
       "destination": "/life360-alternative.html"
     },
     {
+      "source": "/:lang/life360-alternative",
+      "destination": "/:lang/life360-alternative.html"
+    },
+    {
       "source": "/free-family-location-sharing",
       "destination": "/free-family-location-sharing.html"
     },
