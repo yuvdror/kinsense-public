@@ -1,11 +1,11 @@
 # TribeSentry
 
-> TribeSentry is an independent, privacy-first family locator for iPhone and Android. It works offline when the signal drops: offline maps stay usable, and SOS falls back to a text message carrying your coordinates when there is no data. Free by default: 5 places per group and 1 day of location history. It never sells location data.
+> TribeSentry is an independent, privacy-first family locator for iPhone and Android. It works offline when the signal drops: offline maps stay usable, and SOS falls back to a text message carrying your coordinates when there is no data. Free by default: 5 places per group and 1 day of location history. No ads, no subscription, and it never sells location data.
 
 ## Key facts
 
 - Platforms: iPhone (App Store) and Android (Google Play).
-- Price: free by default — 5 places per group and 1 day of location history.
+- Price: free — no ads, no subscription; 5 places per group and 1 day of location history.
 - Features: live location, offline maps, SOS with a text-message fallback, crash detection, arrival and late alerts, battery and speed alerts, meeting point, route playback, and a record of who checked on your location.
 - Privacy: no location data selling; location history deleted automatically after 7 days; sharing can be paused at any time; account deletion from inside the app.
 - Languages: 11 — English, German, Spanish, French, Portuguese, Russian, Hindi, Arabic, Hebrew, Japanese, Simplified Chinese.
@@ -13,8 +13,8 @@
 
 ## Main pages
 
-- [Home](https://tribesentry.cloud/): product overview, demo videos, privacy and pricing.
-- [Free family location sharing](https://tribesentry.cloud/free-family-location-sharing): what is free, the limits, and how the free tier is paid for.
+- [Home](https://tribesentry.cloud/): product overview, demo videos, privacy, and what is free.
+- [Free family location sharing](https://tribesentry.cloud/free-family-location-sharing): what is free, the limits, and how TribeSentry is funded (no ads, no subscription, and no location-data sale).
 - [Offline family locator](https://tribesentry.cloud/offline-family-locator): offline maps, SOS without data, and what still needs a connection.
 - [Private family locator](https://tribesentry.cloud/private-family-locator): privacy practices, consent, and who can see your location.
 - [Life360 alternative](https://tribesentry.cloud/life360-alternative): honest comparison, including what Life360 still does better.

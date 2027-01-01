@@ -67,7 +67,7 @@ const APP_INFO = {
   demo: "https://tribesentry.cloud/demo",
   pressKit: "https://tribesentry.cloud/press",
   languages: ["English", "Deutsch", "Español", "Français", "Português", "Русский", "हिन्दी", "العربية", "עברית", "日本語", "简体中文"],
-  price: "Free by default: 5 places per group and 1 day of location history",
+  price: "Free — no ads, no subscription; 5 places per group and 1 day of location history",
   contact: "info@tribesentry.cloud",
 };
 
@@ -86,7 +86,7 @@ const FEATURES = {
 
 const PRIVACY_FACTS = {
   sellsLocationData: false,
-  dataSaleStatement: "We do not sell location data — not aggregated, not anonymised, not to anyone. The free app is supported by ads, never by selling location.",
+  dataSaleStatement: "We do not sell location data — not aggregated, not anonymised, not to anyone. TribeSentry is free today: no ads, no subscription, and no data sale.",
   historyRetention: "Location history is deleted automatically after 7 days by a scheduled job.",
   whoCanSeeLocation: "Only members of the same tribe. No public profiles, no discovery feed.",
   transparency: "Every location view is logged and shown to the person who was viewed.",
