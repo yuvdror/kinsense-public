@@ -1,0 +1,218 @@
+Switcher outreach wave 2 — press pitches (DRAFTS, NOT SENT)
+
+Earned coverage only: no payment offered, no review/rating/upvote asks.
+Send from info@tribesentry.cloud. Record date + outcome below each item.
+Recipients verified against their own contact pages on 2027-01-01.
+
+Facts used in every draft (all sourced, checked 2027-01-01):
+- The Markup, Dec 2021: Life360 sold precise location data to ~a dozen data
+  brokers; ~$16M from location data in 2020. Life360 later said it stopped
+  selling precise data to brokers.
+- Life360 privacy policy, last modified Nov 9, 2026: still discloses
+  "precise geolocation data" to "select business partners for their own
+  uses", including their own monetization, with an in-app opt-out.
+- Life360 2026 US price rise (per its Aug 2026 shareholder letter): new
+  Silver $9.99/mo ($99.99/yr), Gold $16.99/mo; November 2026 reference to
+  "the recent price increases across the existing subscriber base".
+- Time peg: Data Privacy Day, Jan 28, 2027.
+- TribeSentry: free (5 places/group, 1 day history), history auto-deleted
+  after 7 days, never sold location data, offline maps, SMS SOS fallback,
+  crash detection, iOS + Android, 11 languages. Limits stated openly:
+  closed source, no E2EE, Supabase data in AWS us-east-1 (US), Android
+  location/push via Google Play Services and Firebase.
+
+======================================================================
+1) The Markup  ·  tips@themarkup.org
+   Draft — not sent
+Subject: Follow-up: Life360 policy still allows sharing precise location with business partners
+
+Hi The Markup team,
+
+In December 2021 you reported that Life360 sold precise location data to about
+a dozen data brokers and earned roughly $16 million from location data in
+2020. The company later said it stopped selling precise data to brokers.
+
+One thing that has not changed: Life360's privacy policy, last modified
+November 9, 2026, still says it discloses "precise geolocation data" to
+"select business partners for their own uses", including their own
+monetization, with an opt-out in the app. In 2026 Life360 also raised US
+prices again, and in November it told investors about "the recent price
+increases across the existing subscriber base".
+
+If you revisit the story, I can share what I've learned from the other side
+of the market. I'm the founder of TribeSentry, a free family locator for
+iPhone and Android that has never sold location data, deletes history after 7
+days, and keeps offline maps plus an SMS fallback for SOS.
+
+To be clear about my interest: I'm the founder. TribeSentry is closed source,
+has no end-to-end encryption and stores its data in the US, and I'd rather
+say that up front than have it come out later.
+
+Comparison page with links to the sources:
+https://tribesentry.cloud/life360-alternative?utm_source=themarkup&utm_medium=press&utm_campaign=switcher
+Press kit: https://tribesentry.cloud/press
+
+— Yuval Dror, founder, TribeSentry
+
+======================================================================
+2) The Verge  ·  tips@theverge.com
+   Draft — not sent
+Subject: Life360 raised prices again in 2026 — and its location-data policy still has an opt-out clause
+
+Hi Verge team,
+
+A possible angle for Data Privacy Day (Jan 28): Life360 raised US prices again
+in 2026 — its August letter to shareholders put new Silver at $9.99/month
+and Gold at $16.99/month — while its privacy policy, last modified November
+9, 2026, still allows sharing "precise geolocation data" with "select
+business partners for their own uses", including monetization, with an
+in-app opt-out. The Markup documented earlier broker sales in 2021.
+
+The counterpoint is a free alternative. I'm the founder of TribeSentry, a
+family locator for iPhone and Android that has never sold location data,
+deletes history after 7 days, and still has offline maps and an SMS fallback
+for SOS. It's fair to note the limits: closed source, no end-to-end
+encryption, US hosting.
+
+I put the price and policy citations on one page:
+https://tribesentry.cloud/life360-alternative?utm_source=theverge&utm_medium=press&utm_campaign=switcher
+Press kit: https://tribesentry.cloud/press
+
+If it's useful, I can do a short interview or send screenshots. No strings
+attached.
+
+— Yuval Dror, founder, TribeSentry
+
+======================================================================
+3) TechCrunch  ·  tips@techcrunch.com
+   Draft — not sent
+Subject: Pitch: Life360's 2026 price hikes vs. a free family locator that doesn't sell location data
+
+Hi TechCrunch team,
+
+With Data Privacy Day coming up on Jan 28, here's a consumer-tech contrast
+worth a look: Life360 raised US prices again in 2026 (new Silver at $9.99/mo
+and Gold at $16.99/mo, per its August shareholder letter) and in November
+referred to "the recent price increases across the existing subscriber
+base". Its privacy policy, modified November 9, 2026, still says it can
+disclose "precise geolocation data" to "select business partners for their
+own uses", including monetization, with an in-app opt-out.
+
+I'm the founder of TribeSentry, a free alternative on iOS and Android:
+5 places per group, 1 day of history (deleted automatically after 7 days),
+offline maps, SOS by SMS when data is gone, crash detection. I disclose the
+tradeoffs too — closed source, no end-to-end encryption, US-hosted.
+
+Sources and comparison: https://tribesentry.cloud/life360-alternative?utm_source=techcrunch&utm_medium=press&utm_campaign=switcher
+Press kit: https://tribesentry.cloud/press
+
+Happy to provide screenshots, a demo or an interview if the angle fits.
+
+— Yuval Dror, founder, TribeSentry
+
+======================================================================
+4) 404 Media  ·  Jason Koebler <jason@404media.co>
+   Draft — not sent  (contact page: https://404media.co/contact-us-tips)
+Subject: Tip: Life360's privacy policy still allows precise-location sharing with partners
+
+Hi Jason,
+
+I've been building a free alternative to Life360, so I've spent time in its
+privacy policy. After The Markup's 2021 report on Life360 selling location
+data to brokers, the company said it stopped selling precise data to
+brokers. But its policy, last modified November 9, 2026, still says it
+discloses "precise geolocation data" to "select business partners for their
+own uses", including for their own monetization, with an opt-out in the app.
+Life360 also raised US prices again in 2026.
+
+If your team is looking at family-tracking apps, I can share the exact policy
+language, screenshots, or an on-record interview. Disclosure: I'm the founder
+of TribeSentry, a free family locator that never sells location data — and
+yes, it's closed source, has no end-to-end encryption and is US-hosted; those
+tradeoffs are real.
+
+Comparison with citations:
+https://tribesentry.cloud/life360-alternative?utm_source=404media&utm_medium=press&utm_campaign=switcher
+Press kit: https://tribesentry.cloud/press
+
+— Yuval Dror, founder, TribeSentry
+
+======================================================================
+5) heise online / c't  ·  https://www.heise.de/kontakt/ ("der Redaktion etwas mitteilen")
+   Draft — not sent (form has no subject field; put subject line in message head)
+Betreff: Life360-Preise 2026 erneut erhöht – Testkandidat für Familien-Ortung ohne Standortverkauf
+
+Guten Tag liebes heise-Team,
+
+vielleicht ein Thema für Ihre Redaktion rund um Familien-Apps und Datenschutz:
+Life360 hat seine US-Preise 2026 erneut erhöht. Laut Aktionärsbrief vom
+August 2026 kostet der Silber-Tarif für neue Abos 9,99 US-Dollar im Monat,
+Gold 16,99 US-Dollar; im November 2026 sprach das Unternehmen von "the recent
+price increases across the existing subscriber base". Gleichzeitig sieht die
+Datenschutzerklärung (zuletzt geändert am 9. November 2026) weiterhin vor,
+"precise geolocation data" an "select business partners for their own uses"
+weiterzugeben – auch zur Monetarisierung durch die Partner selbst, mit einer
+Widerspruchsmöglichkeit in der App. Hintergrund: The Markup berichtete 2021,
+Life360 habe präzise Standortdaten an rund ein Dutzend Datenhändler
+verkauft; das Unternehmen erklärte später, damit aufgehört zu haben.
+
+Ich habe mit TribeSentry eine kostenlose Alternative für iPhone und Android
+gebaut: Standortdaten werden nie verkauft, der Verlauf wird nach 7 Tagen
+automatisch gelöscht, dazu offline nutzbare Karten und SOS per SMS, wenn
+keine Datenverbindung da ist. Kostenlos sind 5 Orte pro Gruppe und 1 Tag
+Verlauf; die App ist in 11 Sprachen verfügbar.
+
+Was ich offenlege: Die App ist Closed Source, hat keine Ende-zu-Ende-
+Verschlüsselung, die Daten liegen bei Supabase in den USA (AWS us-east-1),
+und Android-Standort/-Push laufen über Google Play Services und Firebase.
+Falls das für einen Test oder eine Einordnung in Frage kommt, beantworte ich
+gern Fragen oder stelle Bildmaterial und ein Interview bereit.
+
+Belegte Vergleichsseite:
+https://tribesentry.cloud/de/life360-alternative?utm_source=heise&utm_medium=presse&utm_campaign=switcher
+Pressekit: https://tribesentry.cloud/press
+
+Mit freundlichen Grüßen
+Yuval Dror, Gründer, TribeSentry
+
+======================================================================
+6) netzpolitik.org  ·  kontakt@netzpolitik.org
+   Draft — not sent
+Subject: Themenvorschlag: Familien-Ortung – Life360 teilt präzise Standortdaten weiter
+
+Guten Tag,
+
+ich schicke Ihnen einen Themenvorschlag und bin dabei befangen: Ich bin der
+Entwickler von TribeSentry, einer kostenlosen Familien-Ortungs-App.
+
+Der Anlass: Life360, die meistgenutzte Familien-Ortungs-App, hat 2026 ihre
+US-Preise erneut erhöht. Ihre Datenschutzerklärung (zuletzt geändert am
+9. November 2026) sieht weiterhin vor, "precise geolocation data" an
+"select business partners for their own uses" weiterzugeben – auch zur
+Monetarisierung durch die Partner selbst; widersprechen kann man nur in der
+App.
+The Markup hatte 2021 über den Verkauf präziser Standortdaten an
+Datenhändler berichtet.
+
+Vielleicht ist das für Sie ein Anlass, grundsätzlich über Familien-Ortung und
+Standortdaten zu schreiben – ob mit oder ohne TribeSentry. Ich kann Ihnen
+die Policy-Stellen und unseren belegten Vergleich zeigen, und ich sage offen,
+wo unsere Grenzen liegen: Closed Source, keine Ende-zu-Ende-Verschlüsselung,
+Server in den USA, Android-Standort/-Push über Google Play Services und
+Firebase. Für ein Interview oder Hintergrundgespräch stehe ich gern bereit;
+falls das Thema nicht passt, verstehe ich das.
+
+Vergleich: https://tribesentry.cloud/de/life360-alternative?utm_source=netzpolitik&utm_medium=presse&utm_campaign=switcher
+Pressekit: https://tribesentry.cloud/press
+
+— Yuval Dror, TribeSentry
+
+======================================================================
+LOG (fill in when sent)
+======================================================================
+[ ] 1 The Markup       — sent ____  reply ____
+[ ] 2 The Verge        — sent ____  reply ____
+[ ] 3 TechCrunch       — sent ____  reply ____
+[ ] 4 404 Media        — sent ____  reply ____
+[ ] 5 heise online     — sent ____  reply ____
+[ ] 6 netzpolitik.org  — sent ____  reply ____

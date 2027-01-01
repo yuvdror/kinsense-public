@@ -1,0 +1,120 @@
+Switcher outreach — channel verdicts (checked 2027-01-01)
+
+Every route below was checked against its current published rules or site
+before drafting. Several routes from the original Phase 2 plan are closed
+to us; do not spend time on them.
+
+======================================================================
+SKIP — rules or eligibility changed
+======================================================================
+
+1) Privacy Guides forum (discuss.privacyguides.net)
+   Rule change 2026-10-31: Project Showcase posts are limited to @verified
+   users (only tools already recommended on privacyguides.org). Outside
+   Project Showcase, self-promotion is removed. Developers may request the
+   @developers group to answer questions about their product, but may not
+   introduce it. An unverified tool-suggestion post would break the rules.
+   Source: https://discuss.privacyguides.net/t/update-to-project-showcase-posting-policy/41893
+
+2) awesome-privacy (GitHub PR)
+   Contribution requirements: open source, public repo at least 4 months old,
+   100+ stars, stable release, human-written description. Our repo has no
+   LICENSE and is not public. Not eligible.
+   Source: https://github.com/Lissy93/awesome-privacy/blob/main/.github/CONTRIBUTING.md
+
+3) Reddit — r/Life360
+   Subreddit rule: "No promotion of other apps/products." This bans
+   recommending TribeSentry in price-increase threads, even with disclosure.
+   Source: https://www.reddit.com/r/Life360/comments/1th714t/new_rule_no_promotion_of_other_appsproducts/
+
+4) Reddit — r/privacy
+   Rule 13 puts requests to post about apps on hold (open source included);
+   rule 7 rejects closed-source software; self-promotion is generally banned.
+   Source: r/privacy rules summary checked 2027-01-01.
+
+5) Reddit — r/degoogle
+   Developer promotion only in the pinned weekly "Degoogle Showcase"
+   megathread, with a [DEV] prefix. Projects there must not depend on
+   Google services in any way. TribeSentry Android uses Google Play Services
+   (Fused Location) and Firebase Messaging, so it does not qualify.
+   Source: https://www.reddit.com/r/degoogle/ (showcase posts and rules)
+
+6) Reddit — r/DigitalPrivacy
+   Rule: "Self-promotion is not allowed." Skip, including the July 2026
+   "Best sharing location app?" thread.
+
+7) mobilsicher.de
+   Site has shut down: homepage says "mobilsicher.de sagt Tschüss" and the
+   HandyHelfer project ended 2024-12-31. Do not email info@ituj.de.
+   Source: https://mobilsicher.de/
+
+8) Kuketz-Blog
+   Kontakt page explicitly says unsolicited press releases, advertising,
+   cooperation/SEO offers and guest articles are not processed; repeat
+   senders can be blocked. Do not pitch.
+   Source: https://www.kuketz-blog.de/kontakt/
+
+======================================================================
+REDDIT THREADS REVIEWED (all NO under current rules)
+======================================================================
+
+Verified via PullPush unless noted; snippets from search for newer posts.
+
+- r/privacy 1usah03 "Life360 alternatives that don't sell your data?"
+  2026-07-10, 27 comments incl. AutoMod, Paralino, Traccar, Latitude.
+  Open for replies only until ~Jan 10, 2027. r/privacy rules block app posts
+  and closed-source recommendations. Do not reply with TribeSentry.
+- r/DigitalPrivacy 1v1i65a "Best sharing location app?"
+  2026-07-20, 13 comments. Subreddit bans self-promotion. Skip.
+- r/Life360 1wuo5f1 "A 36% Price Increase?!"
+  2026-10-01, 0 comments. Subreddit bans promotion of other apps. Skip.
+- r/Life360 1yge31g "$169.99 for Gold" (Dec 2026; date not in PullPush yet)
+  OP: "Voting with my feet." Same ban. Skip.
+- r/degoogle 1yratrv "Best alternative to Life360 & FindMy?"
+  Posted Dec 22–28, 2026, 6 upvotes, 15 comments; thread asks for zero-ops,
+  cross-platform privacy. Paralino is the top hosted answer. We cannot
+  promote outside Showcase (and do not meet the no-Google-services rule).
+  Skip. Source summary: https://engaggit.com/blog/app-ideas-2026-12-28
+- r/Mommit 1wwuc1d "Tracking your kids at university" (2026-10-03, 0 comments)
+  Parenting support thread, no promotion. Skip.
+
+Brand-new threads appear daily in r/Life360 / r/degoogle / r/privacy, but the
+rules above apply to all of them. If a subreddit ever explicitly permits
+disclosed developer comments, ask a moderator first and keep any reply
+non-promotional.
+
+======================================================================
+LIVE GERMAN ROUTES (replace Kuketz / mobilsicher)
+======================================================================
+
+- heise online / c't — https://www.heise.de/kontakt/
+  Contact form; choose "der Redaktion etwas mitteilen". Consumer tech and
+  privacy coverage, regularly tests apps. Draft below.
+- netzpolitik.org — kontakt@netzpolitik.org
+  Independent digital-rights outlet; policy angle, not a product review.
+  Draft below; expect no reply.
+
+======================================================================
+LIVE ENGLISH PRESS ROUTES
+======================================================================
+
+- The Markup — tips@themarkup.org — https://www.themarkup.org/tips
+  Wrote the December 2021 Life360 location-data investigation. Best fit.
+- The Verge — tips@theverge.com — https://www.theverge.com/contact
+- TechCrunch — tips@techcrunch.com — https://techcrunch.com/contact-us/
+- 404 Media — Jason Koebler, jason@404media.co (public contact page says
+  "Pitch or tip me"); other reporters listed at
+  https://404media.co/contact-us-tips
+
+Optional, not a press pitch: Mozilla Foundation "Nothing Personal"
+(press@mozillafoundation.org from PARTNERS.md) — invite an independent
+review of family locators. Only if there is capacity; not drafted here.
+
+======================================================================
+FREE DIRECTORIES (unchanged; user-owned accounts)
+======================================================================
+
+- Peerlist free Launchpad (needs free workplace-verified profile; Mondays)
+- Uneed free queue (https://uneed.best/submit-a-tool)
+- SaaSHub free listing + add Life360 as competitor
+- AlternativeTo: attach once listing is approved (status unknown)
